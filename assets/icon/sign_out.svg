@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
+  <g id="sign_out" transform="translate(7.757 5.791)">
+    <circle id="Ellipse_35" data-name="Ellipse 35" cx="15" cy="15" r="15" transform="translate(-7.757 -5.791)" fill="#d89a56"/>
+    <path id="Icon_awesome-power-off" data-name="Icon awesome-power-off" d="M12.591,1.66a7.609,7.609,0,1,1-8.844,0A.739.739,0,0,1,4.822,1.9l.485.862a.736.736,0,0,1-.2.951,5.155,5.155,0,1,0,6.134,0,.732.732,0,0,1-.2-.948l.485-.862a.736.736,0,0,1,1.068-.239ZM9.4,8.1V.736A.735.735,0,0,0,8.663,0H7.682a.735.735,0,0,0-.736.736V8.1a.735.735,0,0,0,.736.736h.982A.735.735,0,0,0,9.4,8.1Z" transform="translate(-0.93 1.477)" fill="#fff"/>
+  </g>
+</svg>

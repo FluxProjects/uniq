@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
+  <g id="share_app" transform="translate(7.757 5.791)">
+    <circle id="Ellipse_35" data-name="Ellipse 35" cx="15" cy="15" r="15" transform="translate(-7.757 -5.791)" fill="#d89a56"/>
+    <path id="Icon_ionic-ios-share-alt" data-name="Icon ionic-ios-share-alt" d="M20.824,12.513l-6.05-5.66a.309.309,0,0,0-.24-.1c-.189.009-.429.141-.429.343V9.931a.183.183,0,0,1-.154.176C7.935,11.029,5.4,15.531,4.5,20.2c-.034.184.214.356.33.21a10.935,10.935,0,0,1,9.09-4.605.212.212,0,0,1,.18.206V18.8a.368.368,0,0,0,.622.227l6.093-5.759a.473.473,0,0,0,.15-.36A.574.574,0,0,0,20.824,12.513Z" transform="translate(-5.493 -4.4)" fill="#fff"/>
+  </g>
+</svg>

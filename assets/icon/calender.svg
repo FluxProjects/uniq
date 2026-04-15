@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
+  <g id="Group_467" data-name="Group 467" transform="translate(-265.144 -220.144)">
+    <circle id="Ellipse_35" data-name="Ellipse 35" cx="13" cy="13" r="13" transform="translate(265.144 220.144)" fill="#d89a56"/>
+    <g id="Icon_ionic-ios-calendar" data-name="Icon ionic-ios-calendar" transform="translate(271.715 227.204)">
+      <path id="Path_23" data-name="Path 23" d="M14.866,6.75H13.644v.733a.245.245,0,0,1-.244.244H12.91a.245.245,0,0,1-.244-.244V6.75H6.8v.733a.245.245,0,0,1-.244.244H6.064a.245.245,0,0,1-.244-.244V6.75H4.6A1.226,1.226,0,0,0,3.375,7.972v8.313A1.226,1.226,0,0,0,4.6,17.508H14.866a1.226,1.226,0,0,0,1.222-1.222V7.972A1.226,1.226,0,0,0,14.866,6.75Zm.244,9.169a.613.613,0,0,1-.611.611H4.964a.613.613,0,0,1-.611-.611v-5.5a.245.245,0,0,1,.244-.244H14.866a.245.245,0,0,1,.244.244Z" transform="translate(-3.375 -5.772)" fill="#fff"/>
+      <path id="Path_24" data-name="Path 24" d="M9.978,4.744A.245.245,0,0,0,9.733,4.5H9.244A.245.245,0,0,0,9,4.744v.733h.978Z" transform="translate(-6.555 -4.5)" fill="#fff"/>
+      <path id="Path_25" data-name="Path 25" d="M25.728,4.744a.245.245,0,0,0-.244-.244h-.489a.245.245,0,0,0-.244.244v.733h.978Z" transform="translate(-15.459 -4.5)" fill="#fff"/>
+    </g>
+  </g>
+</svg>

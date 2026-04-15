@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
+  <g id="terms" transform="translate(7.757 5.791)">
+    <circle id="Ellipse_35" data-name="Ellipse 35" cx="15" cy="15" r="15" transform="translate(-7.757 -5.791)" fill="#d89a56"/>
+    <g id="Icon_ionic-ios-document" data-name="Icon ionic-ios-document" transform="translate(1.348 1.453)">
+      <path id="Path_34" data-name="Path 34" d="M21.338,7.78h3.529a.192.192,0,0,0,.194-.194h0a1.148,1.148,0,0,0-.415-.888L21.687,4.232a1.246,1.246,0,0,0-.8-.287h0a.286.286,0,0,0-.287.287V7.043A.737.737,0,0,0,21.338,7.78Z" transform="translate(-13.272 -3.941)" fill="#fff"/>
+      <path id="Path_35" data-name="Path 35" d="M13.634,7.04v-3.1H8.554A1.245,1.245,0,0,0,7.313,5.179V18.209A1.245,1.245,0,0,0,8.554,19.45h9.308A1.245,1.245,0,0,0,19.1,18.209V8.785H15.379A1.748,1.748,0,0,1,13.634,7.04Z" transform="translate(-7.313 -3.938)" fill="#fff"/>
+    </g>
+  </g>
+</svg>
