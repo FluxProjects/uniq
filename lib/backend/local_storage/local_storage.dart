@@ -44,6 +44,8 @@ const String successKey = "successKey";
 const String smallLanguage = "smallLanguage";
 const String parlourIdKey = "parlourIdKey";
 const String clinicIdKey = "clinicIdKey";
+const String gymIdKey = "gymIdKey";
+const String paddleIdKey = "paddleIdKey";
 
 const String capitalLanguage = "capitalLanguage";
 const String splashImageKey = "splashImageKey";
@@ -74,10 +76,20 @@ class LocalStorage {
     await box.write(parlourIdKey, id);
   }
 
-  static Future<void> saveClinicId({required int id}) async {
+static Future<void> saveClinicId({required int id}) async {
     final box = GetStorage();
 
     await box.write(clinicIdKey, id);
+  }
+
+  static Future<void> saveGymId({required int id}) async {
+    final box = GetStorage();
+    await box.write(gymIdKey, id);
+  }
+
+  static Future<void> savePaddleId({required int id}) async {
+    final box = GetStorage();
+    await box.write(paddleIdKey, id);
   }
 
   static Future<void> saveSuccess({required String success}) async {
@@ -272,8 +284,16 @@ class LocalStorage {
     return GetStorage().read(parlourIdKey) ?? 0;
   }
 
-  static int getClinicId() {
+static int getClinicId() {
     return GetStorage().read(clinicIdKey) ?? 0;
+  }
+
+  static int getGymId() {
+    return GetStorage().read(gymIdKey) ?? 0;
+  }
+
+  static int getPaddleId() {
+    return GetStorage().read(paddleIdKey) ?? 0;
   }
 
   static String getUserRoleLabel() {
@@ -383,7 +403,9 @@ class LocalStorage {
 
     await box.remove(parlourIdKey);
 
-    await box.remove(clinicIdKey);
+await box.remove(clinicIdKey);
+    await box.remove(gymIdKey);
+    await box.remove(paddleIdKey);
   }
 
   static Future<void> removeDeepLinkValue() async {

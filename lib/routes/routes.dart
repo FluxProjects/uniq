@@ -44,9 +44,22 @@ class Routes {
   static const String aboutUsScreen = '/aboutUsScreen';
   static const String termsPoliciesScreen = '/termsPoliciesScreen';
 
+ // Clinics routes
   static const String clinicHomeScreen = '/clinicHomeScreen';
   static const String clinicListScreen = '/clinicListScreen';
   static const String clinicScheduleBookScreen = '/clinicScheduleBookScreen';
   static const String clinicAppointmentPreviewScreen =
       '/clinicAppointmentPreviewScreen';
+
+  // Gym routes
+  static const String gymHomeScreen = '/gymHomeScreen';
+  static const String gymListScreen = '/gymListScreen';
+  static const String gymScheduleBookScreen = '/gymScheduleBookScreen';
+  static const String gymAppointmentPreviewScreen = '/gymAppointmentPreviewScreen';
+
+  // Paddle routes
+  static const String paddleHomeScreen = '/paddleHomeScreen';
+  static const String paddleListScreen = '/paddleListScreen';
+  static const String paddleScheduleBookScreen = '/paddleScheduleBookScreen';
+  static const String paddleAppointmentPreviewScreen = '/paddleAppointmentPreviewScreen';
 }

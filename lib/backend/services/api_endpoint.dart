@@ -73,8 +73,34 @@ class ApiEndpoint {
   // Authorize
   static String authorizeConfirm =
       "/v1/user/parlour-booking/authorize-payment-submit".addBaseURl();
-  static String clinicAuthorizeConfirm =
+static String clinicAuthorizeConfirm =
       "/v1/user/clinic-booking/authorize-payment-submit".addBaseURl();
+
+  // Gym endpoints
+  static String gymListURL = '/v1/gym-list'.addBaseURl();
+  static String gymDetailsURL = '/v1/gym-details'.addBaseURl(); // /{slug}
+  static String gymServiceURL = '/v1/gym-schedule-service'.addBaseURl();
+  static String searchGymURL = '/v1/search-gym'.addBaseURl();
+  static String checkGymScheduleURL = '/v1/check-gym-schedule'.addBaseURl();
+  static String gymCheckoutURL = '/v1/user/gym-booking/checkout'.addBaseURl();
+  static String gymPaymentMethodURL = "/v1/user/gym-booking/payment-method".addBaseURl();
+  static String gymPaymentConfirmURL = "/v1/user/gym-booking/confirm".addBaseURl();
+  static String gymAuthorizeConfirm = "/v1/user/gym-booking/authorize-payment-submit".addBaseURl();
+  static String gymServicesURL = "/v1/gym/categories".addBaseURl();
+  static String gymListByCategoryURL = "/v1/gym/list-by-category".addBaseURl();
+
+  // Paddle endpoints
+  static String paddleListURL = '/v1/paddle-list'.addBaseURl();
+  static String paddleDetailsURL = '/v1/paddle-details'.addBaseURl(); // /{slug}
+  static String paddleServiceURL = '/v1/paddle-schedule-service'.addBaseURl();
+  static String searchPaddleURL = '/v1/search-paddle'.addBaseURl();
+  static String checkPaddleScheduleURL = '/v1/check-paddle-schedule'.addBaseURl();
+  static String paddleCheckoutURL = '/v1/user/paddle-booking/checkout'.addBaseURl();
+  static String paddlePaymentMethodURL = "/v1/user/paddle-booking/payment-method".addBaseURl();
+  static String paddlePaymentConfirmURL = "/v1/user/paddle-booking/confirm".addBaseURl();
+  static String paddleAuthorizeConfirm = "/v1/user/paddle-booking/authorize-payment-submit".addBaseURl();
+  static String paddleServicesURL = "/v1/paddle/categories".addBaseURl();
+  static String paddleListByCategoryURL = "/v1/paddle/list-by-category".addBaseURl();
 
   // MyFatoorah
   static String myFatoorahConfirmURL =

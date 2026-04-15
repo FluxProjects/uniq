@@ -51,7 +51,7 @@ class PreHomeScreenMobile extends StatelessWidget {
     PreHomeCard(icon: Icons.person_outline, label: 'Profile', route: 'profile'),
   ];
 
-  final List<PreHomeCard> clinicCards = [
+final List<PreHomeCard> clinicCards = [
     PreHomeCard(
       icon: Icons.grid_view_outlined,
       label: 'Services',
@@ -61,6 +61,25 @@ class PreHomeScreenMobile extends StatelessWidget {
       icon: Icons.local_hospital_outlined,
       label: 'Clinics',
       route: Routes.clinicListScreen,
+    ),
+    PreHomeCard(
+      icon: Icons.event_available_outlined,
+      label: 'Bookings',
+      route: 'appointments',
+    ),
+    PreHomeCard(icon: Icons.person_outline, label: 'Profile', route: 'profile'),
+  ];
+
+  final List<PreHomeCard> lifestyleCards = [
+    PreHomeCard(
+      icon: Icons.fitness_center,
+      label: 'Gym',
+      route: Routes.gymHomeScreen,
+    ),
+    PreHomeCard(
+      icon: Icons.sports_tennis,
+      label: 'Paddle',
+      route: Routes.paddleHomeScreen,
     ),
     PreHomeCard(
       icon: Icons.event_available_outlined,

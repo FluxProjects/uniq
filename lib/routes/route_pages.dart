@@ -185,6 +185,62 @@ class RoutePageList {
         }
       }),
     ),
+
+    // Gym routes
+    GetPage(
+      name: Routes.gymHomeScreen,
+      page: () => GymHomeScreenMobile(),
+    ),
+    GetPage(
+      name: Routes.gymListScreen,
+      page: () => const GymListScreen(),
+      binding: BindingsBuilder(() {
+        if (!Get.isRegistered<GymHomeScreenController>()) {
+          Get.put(GymHomeScreenController(), permanent: true);
+        }
+      }),
+    ),
+    GetPage(
+      name: Routes.gymScheduleBookScreen,
+      page: () => GymScheduleBookScreenMobile(),
+    ),
+    GetPage(
+      name: Routes.gymAppointmentPreviewScreen,
+      page: () => GymAppointmentPreviewScreen(),
+      binding: BindingsBuilder(() {
+        if (!Get.isRegistered<GymPaymentController>()) {
+          Get.put(GymPaymentController(), permanent: true);
+        }
+      }),
+    ),
+
+    // Paddle routes
+    GetPage(
+      name: Routes.paddleHomeScreen,
+      page: () => PaddleHomeScreenMobile(),
+    ),
+    GetPage(
+      name: Routes.paddleListScreen,
+      page: () => const PaddleListScreen(),
+      binding: BindingsBuilder(() {
+        if (!Get.isRegistered<PaddleHomeScreenController>()) {
+          Get.put(PaddleHomeScreenController(), permanent: true);
+        }
+      }),
+    ),
+    GetPage(
+      name: Routes.paddleScheduleBookScreen,
+      page: () => PaddleScheduleBookScreenMobile(),
+    ),
+    GetPage(
+      name: Routes.paddleAppointmentPreviewScreen,
+      page: () => PaddleAppointmentPreviewScreen(),
+      binding: BindingsBuilder(() {
+        if (!Get.isRegistered<PaddlePaymentController>()) {
+          Get.put(PaddlePaymentController(), permanent: true);
+        }
+      }),
+    ),
     GetPage(name: Routes.aboutUsScreen, page: () => const AboutUsScreen()),
     GetPage(
       name: Routes.termsPoliciesScreen,
