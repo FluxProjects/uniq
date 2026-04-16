@@ -44,7 +44,23 @@ import 'package:uniq/views/onboard_screen/onboard_screen.dart';
 import 'package:uniq/views/splash_screen/splash_screen.dart';
 import 'package:uniq/views/web_payment/paypal_web_payment_screen.dart';
 import 'package:uniq/views/web_view/web_view_screen.dart';
+
+
 import 'package:uniq/views/welcome/welcome_screen.dart';
+
+import 'package:uniq/views/dashboard/home/gym/gym_home_screen_mobile.dart';
+import 'package:uniq/views/dashboard/home/gym/gym_list_screen.dart';
+import 'package:uniq/views/dashboard/home/gym/gym_schedule_book_screen_mobile.dart';
+import 'package:uniq/views/dashboard/home/gym/gym_appointment_preview_screen.dart';
+import 'package:uniq/controller/navigation/home/gym/gym_home_screen_controller.dart';
+import 'package:uniq/controller/payment/gym/gym_payment_controller.dart';
+
+import 'package:uniq/views/dashboard/home/paddle/paddle_home_screen_mobile.dart';
+import 'package:uniq/views/dashboard/home/paddle/paddle_list_screen.dart';
+import 'package:uniq/views/dashboard/home/paddle/paddle_schedule_book_screen_mobile.dart';
+import 'package:uniq/views/dashboard/home/paddle/paddle_appointment_preview_screen.dart';
+import 'package:uniq/controller/navigation/home/paddle/paddle_home_screen_controller.dart';
+import 'package:uniq/controller/payment/paddle/paddle_payment_controller.dart';
 
 class RoutePageList {
   static List<GetPage> get list => [

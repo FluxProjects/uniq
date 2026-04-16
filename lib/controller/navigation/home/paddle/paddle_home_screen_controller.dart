@@ -1,24 +1,25 @@
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
 
-import '/backend/local_storage/local_storage.dart';
-import '/backend/services/dashboard/paddle_api_services.dart';
-import '../../../backend/model/paddle/check_paddle_schedule_model.dart';
-import '../../../backend/model/paddle/paddle_checkout_model.dart';
-import '../../../backend/model/paddle/paddle_list_model.dart';
-import '../../../backend/model/paddle/paddle_schedule_service_model.dart';
-import '../../../backend/model/paddle/search_paddle_model.dart';
-import '../../../backend/model/paddle/paddle_services_data_model.dart';
-import '../../../backend/services/api_services.dart';
-import '../../../model/schedule_book/schedule_book_model.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/basic_screen_imports.dart';
+import '../../../../backend/local_storage/local_storage.dart';
+import '../../../../backend/services/dashboard/paddle_api_services.dart';
+import '../../../../backend/model/paddle/check_paddle_schedule_model.dart';
+import '../../../../backend/model/paddle/schedule_check_book_model.dart';
+import '../../../../backend/model/paddle/paddle_checkout_model.dart';
+import '../../../../backend/model/paddle/paddle_list_model.dart';
+import '../../../../backend/model/paddle/paddle_schedule_service_model.dart';
+import '../../../../backend/model/paddle/search_paddle_model.dart';
+import '../../../../backend/model/paddle/paddle_services_data_model.dart';
+import '../../../../backend/services/api_services.dart';
+import '../../../../model/schedule_book/schedule_book_model.dart';
+import '../../../../routes/routes.dart';
+import '../../../../utils/basic_screen_imports.dart';
 
-import '/backend/utils/custom_snackbar.dart';
-import '/backend/services/location_service.dart';
+import '../../../../backend/utils/custom_snackbar.dart';
+import '../../../../backend/services/location_service.dart';
 import 'package:geolocator/geolocator.dart'; // For Position type
 
-import '../../../views/dashboard/home/paddle_list_screen.dart';
+import 'package:get/get.dart';
 
 class PaddleHomeScreenController extends GetxController {
   RxInt selectedInfo = 0.obs;
@@ -105,15 +106,15 @@ class PaddleHomeScreenController extends GetxController {
     update();
   }
 
-  final List<Item> serviceList = [];
+final List<Item> serviceList = [];
 
   final List<IconData> icons = [
-    FontAwesomeIcons.tableTennisPaddle,
-    FontAwesomeIcons.badminton,
-    FontAwesomeIcons.volleyballBall,
-    FontAwesomeIcons.basketballBall,
+FontAwesomeIcons.circle,
+FontAwesomeIcons.circle,
+    FontAwesomeIcons.volleyball,
+    FontAwesomeIcons.basketball,
     FontAwesomeIcons.football,
-    FontAwesomeIcons.squash,
+FontAwesomeIcons.circle,
     FontAwesomeIcons.heartPulse,
     FontAwesomeIcons.spa,
   ];
@@ -199,7 +200,7 @@ class PaddleHomeScreenController extends GetxController {
               surface: CustomColor.blackColor,
               onSurface: CustomColor.whiteColor,
             ),
-            dialogBackgroundColor: CustomColor.blackColor,
+            // dialogBackgroundColor: CustomColor.blackColor,  // deprecated
           ),
           child: child!,
         );
@@ -561,7 +562,7 @@ class PaddleHomeScreenController extends GetxController {
           update();
         });
 
-    Get.to(() => PaddleListScreen());
+Get.toNamed(Routes.paddleListScreen);
   }
 
   void clearFilter() {

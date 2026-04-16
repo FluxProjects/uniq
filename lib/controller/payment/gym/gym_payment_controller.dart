@@ -1,16 +1,16 @@
-import '/backend/utils/logger.dart';
-import '../booking_notification/booking_controller.dart';
-import '../../backend/model/common/common_success_model.dart';
-import '../../backend/model/payment/authorize_submit_method.dart';
-import '../../views/congratulation/congratulation_screen.dart';
-import '../../views/dashboard/home/schedule_book/authorize_payment_screen.dart';
-import '/backend/model/payment/payment_confirm_model.dart';
-import '/backend/services/payment/gym/gym_payment_api_services.dart';
-import '/utils/basic_screen_imports.dart';
-import '../../backend/model/payment/payment_gateways_model.dart';
-import '../../backend/model/payment/paypal_confirm_model.dart';
-import '../../backend/model/payment/paystack_model.dart';
-import '../../routes/routes.dart';
+import '../../../../backend/utils/logger.dart';
+import '../../../../controller/booking_notification/booking_controller.dart';
+import '../../../../backend/model/common/common_success_model.dart';
+import '../../../../backend/model/payment/authorize_submit_method.dart';
+import '../../../../views/congratulation/congratulation_screen.dart';
+import '../../../../views/dashboard/home/schedule_book/authorize_payment_screen.dart';
+import '../../../../backend/model/payment/payment_confirm_model.dart';
+import '../../../../backend/services/payment/gym/gym_payment_api_services.dart';
+import '../../../../utils/basic_screen_imports.dart';
+import '../../../../backend/model/payment/payment_gateways_model.dart';
+import '../../../../backend/model/payment/paypal_confirm_model.dart';
+import '../../../../backend/model/payment/paystack_model.dart';
+import '../../../../routes/routes.dart';
 
 final log = logger(GymPaymentController);
 
@@ -195,7 +195,7 @@ class GymPaymentController extends GetxController {
             _authorizeSubmitModel = value;
             identifier.value =
                 _authorizeSubmitModel.data.paymentInformations.identifier;
-            Get.to(AuthorizeGatewayScreen());
+            Get.toNamed(Routes.scheduleBookScreen);
           }
           _isPaymentConfirmLoading.value = false;
           update();

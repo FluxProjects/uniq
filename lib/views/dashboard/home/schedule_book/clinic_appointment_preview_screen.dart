@@ -1,8 +1,8 @@
 import 'package:uniq/language/language_controller.dart';
 
-import '/backend/utils/custom_loading_api.dart';
-import '/controller/navigation/home/clinic_home_screen_controller.dart';
-import '/controller/payment/clinic_payment_controller.dart';
+import '../../../../backend/utils/custom_loading_api.dart';
+import '../../../../controller/navigation/home/clinic_home_screen_controller.dart';
+import '../../../../controller/payment/clinic_payment_controller.dart';
 import '../../../../routes/routes.dart';
 import '../../../../utils/basic_screen_imports.dart';
 import '../../../../widgets/others/custom_back_button.dart';

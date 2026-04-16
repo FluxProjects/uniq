@@ -3,7 +3,7 @@ import 'package:uniq/language/language_controller.dart';
 
 import '../../../controller/booking_notification/booking_controller.dart';
 import '../../../utils/basic_screen_imports.dart';
-import '/backend/utils/custom_loading_api.dart';
+import '../../../backend/utils/custom_loading_api.dart';
 import '../../../widgets/no_data_found_widget.dart';
 
 class ScheduleDetailsScreen extends StatelessWidget {

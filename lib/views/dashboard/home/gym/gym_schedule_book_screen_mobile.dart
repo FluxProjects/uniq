@@ -243,7 +243,7 @@ class GymScheduleBookScreenMobile extends StatelessWidget {
                       ? CustomColor.primaryLightColor
                       : CustomColor.whiteColor.withOpacity(0.4),
                   onTap: () {
-                    final parts = controller.availableSlot[index].split(' - '),
+                    final parts = controller.availableSlot[index].split(' - ');
                     final fromParts = parts[0].trim().split(':');
                     final slotHour = int.tryParse(fromParts[0]) ?? 0;
                     final slotMinute = int.tryParse(fromParts.length > 1 ? fromParts[1] : '0') ?? 0;

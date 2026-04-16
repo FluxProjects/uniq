@@ -1,24 +1,25 @@
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
 
-import '/backend/local_storage/local_storage.dart';
-import '/backend/services/dashboard/gym_api_services.dart';
-import '../../../backend/model/gym/check_gym_schedule_model.dart';
-import '../../../backend/model/gym/gym_checkout_model.dart';
-import '../../../backend/model/gym/gym_list_model.dart';
-import '../../../backend/model/gym/gym_schedule_service_model.dart';
-import '../../../backend/model/gym/search_gym_model.dart';
-import '../../../backend/model/gym/gym_services_data_model.dart';
-import '../../../backend/services/api_services.dart';
-import '../../../model/schedule_book/schedule_book_model.dart';
-import '../../../routes/routes.dart';
-import '../../../utils/basic_screen_imports.dart';
+import '../../../../backend/local_storage/local_storage.dart';
+import '../../../../backend/services/dashboard/gym_api_services.dart';
+import '../../../../backend/model/gym/check_gym_schedule_model.dart';
+import '../../../../backend/model/gym/schedule_check_book_model.dart';
+import '../../../../backend/model/gym/gym_checkout_model.dart';
+import '../../../../backend/model/gym/gym_list_model.dart';
+import '../../../../backend/model/gym/gym_schedule_service_model.dart';
+import '../../../../backend/model/gym/search_gym_model.dart';
+import '../../../../backend/model/gym/gym_services_data_model.dart';
+import '../../../../backend/services/api_services.dart';
+import '../../../../model/schedule_book/schedule_book_model.dart';
+import '../../../../routes/routes.dart';
+import '../../../../utils/basic_screen_imports.dart';
 
-import '/backend/utils/custom_snackbar.dart';
-import '/backend/services/location_service.dart';
+import '../../../../backend/utils/custom_snackbar.dart';
+import '../../../../backend/services/location_service.dart';
 import 'package:geolocator/geolocator.dart'; // For Position type
 
-import '../../../views/dashboard/home/gym_list_screen.dart';
+// import '../../../../views/dashboard/home/gym_list_screen.dart';
 
 class GymHomeScreenController extends GetxController {
   RxInt selectedInfo = 0.obs;
@@ -109,12 +110,12 @@ class GymHomeScreenController extends GetxController {
 
   final List<IconData> icons = [
     FontAwesomeIcons.dumbbell,
-    FontAwesomeIcons.running,
+    FontAwesomeIcons.personRunning,
     FontAwesomeIcons.bicycle,
-    FontAwesomeIcons.swimmer,
+    FontAwesomeIcons.personSwimming,
     FontAwesomeIcons.heartPulse,
     FontAwesomeIcons.spa,
-    FontAwesomeIcons.massager,
+    FontAwesomeIcons.spa,
     FontAwesomeIcons.utensils,
   ];
 
@@ -150,7 +151,7 @@ class GymHomeScreenController extends GetxController {
   }
 
   ///* Helper to get selected gym safely
-  GymList? get selectedGym {
+  GymItem? get selectedGym {
     var storedId = LocalStorage.getGymId();
     if (_gymListModel == null) return null;
 
@@ -192,14 +193,15 @@ class GymHomeScreenController extends GetxController {
       },
       builder: (context, child) {
         return Theme(
-          data: ThemeData.dark().copyWith(
+            data: ThemeData.dark().copyWith(
             colorScheme: ColorScheme.dark(
               primary: CustomColor.primaryLightColor,
               onPrimary: CustomColor.whiteColor,
               surface: CustomColor.blackColor,
               onSurface: CustomColor.whiteColor,
+            ).copyWith(
+              brightness: Brightness.dark,
             ),
-            dialogBackgroundColor: CustomColor.blackColor,
           ),
           child: child!,
         );
@@ -535,7 +537,7 @@ class GymHomeScreenController extends GetxController {
   }
 
   // Filter Logic
-  final RxList<GymList> filteredGyms = <GymList>[].obs;
+  final RxList<GymItem> filteredGyms = <GymItem>[].obs;
   final RxBool isFilteredByService = false.obs;
   String selectedServiceName = '';
 
@@ -561,7 +563,7 @@ class GymHomeScreenController extends GetxController {
           update();
         });
 
-    Get.to(() => GymListScreen());
+Get.toNamed(Routes.gymListScreen);
   }
 
   void clearFilter() {

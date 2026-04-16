@@ -61,11 +61,11 @@ class GymHomeScreenMobile extends StatelessWidget {
           vertical: Dimensions.paddingSize * .70,
         ),
         child: Column(
-          crossAxisAlignment: CrossStart,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
-              crossAxisAlignment: crossCenter,
-              mainAxisAlignment: mainSpaceBet,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(
                   children: [

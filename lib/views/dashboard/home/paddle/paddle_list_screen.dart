@@ -1,5 +1,5 @@
-import '/backend/utils/custom_loading_api.dart';
-import '/controller/navigation/bottom_navbar_controller.dart';
+import '../../../../backend/utils/custom_loading_api.dart';
+import '../../../../controller/navigation/bottom_navbar_controller.dart';
 import '../../../../backend/local_storage/local_storage.dart';
 import '../../../../controller/navigation/home/paddle/paddle_home_screen_controller.dart';
 import '../../../../routes/routes.dart';

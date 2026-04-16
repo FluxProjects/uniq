@@ -2,8 +2,8 @@ import 'package:uniq/model/schedule_book/schedule_check.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
 
-import '/backend/local_storage/local_storage.dart';
-import '/backend/services/dashboard/dashboard_api_services.dart';
+import '../../../backend/local_storage/local_storage.dart';
+import '../../../backend/services/dashboard/dashboard_api_services.dart';
 import '../../../backend/model/check_schedule_model.dart';
 import '../../../backend/model/home/parlour_checkout_model.dart';
 import '../../../backend/model/home/parlour_list_model.dart';
@@ -15,8 +15,8 @@ import '../../../model/schedule_book/schedule_book_model.dart';
 import '../../../routes/routes.dart';
 import '../../../utils/basic_screen_imports.dart';
 
-import '/backend/utils/custom_snackbar.dart';
-import '/backend/services/location_service.dart';
+import '../../../backend/utils/custom_snackbar.dart';
+import '../../../backend/services/location_service.dart';
 import 'package:geolocator/geolocator.dart'; // For Position type
 
 import '../../../views/dashboard/home/parlour_list/parlour_list_screen.dart';

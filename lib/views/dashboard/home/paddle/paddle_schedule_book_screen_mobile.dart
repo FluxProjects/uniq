@@ -1,10 +1,10 @@
 import 'package:intl/intl.dart';
 
-import '/backend/local_storage/local_storage.dart';
-import '/backend/utils/custom_loading_api.dart';
-import '/backend/utils/custom_snackbar.dart';
-import '/controller/navigation/home/paddle/paddle_home_screen_controller.dart';
-import '/language/language_controller.dart';
+import '../../../../backend/local_storage/local_storage.dart';
+import '../../../../backend/utils/custom_loading_api.dart';
+import '../../../../backend/utils/custom_snackbar.dart';
+import '../../../../controller/navigation/home/paddle/paddle_home_screen_controller.dart';
+import '../../../../language/language_controller.dart';
 import '../../../../utils/basic_screen_imports.dart';
 import '../../../../widgets/inputs/choice_widget.dart';
 import '../../../../widgets/inputs/schedule_book_choice_widget.dart';
