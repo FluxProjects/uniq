@@ -156,6 +156,8 @@ final List<PreHomeCard> clinicCards = [
     switch (controller.selectedCategory.value) {
       case 'CLINIC':
         return clinicCards;
+      case 'LIFESTYLE':
+        return lifestyleCards;
       case 'AI BEAUTY':
         return aiBeautyCards;
       case 'SUPPORT':
@@ -209,52 +211,59 @@ final List<PreHomeCard> clinicCards = [
         ),
       ),
       child: Obx(
-        () => Row(
-          children: [
-            _buildNavTab('SALON', controller.selectedCategory.value == 'SALON'),
-            _buildNavTab(
-              'CLINIC',
-              controller.selectedCategory.value == 'CLINIC',
-            ),
-            _buildNavTab(
-              'AI BEAUTY',
-              controller.selectedCategory.value == 'AI BEAUTY',
-            ),
-            _buildNavTab(
-              'SUPPORT',
-              controller.selectedCategory.value == 'SUPPORT',
-            ),
-          ],
+        () => SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              _buildNavTab('SALON', controller.selectedCategory.value == 'SALON'),
+              _buildNavTab(
+                'CLINIC',
+                controller.selectedCategory.value == 'CLINIC',
+              ),
+              _buildNavTab(
+                'LIFESTYLE',
+                controller.selectedCategory.value == 'LIFESTYLE',
+              ),
+              _buildNavTab(
+                'AI BEAUTY',
+                controller.selectedCategory.value == 'AI BEAUTY',
+              ),
+              _buildNavTab(
+                'SUPPORT',
+                controller.selectedCategory.value == 'SUPPORT',
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
   Widget _buildNavTab(String title, bool isActive) {
-    return Expanded(
-      child: InkWell(
-        onTap: () => controller.updateCategory(title),
-        child: Container(
-          padding: EdgeInsets.symmetric(vertical: Dimensions.paddingSize * 0.5),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                color: isActive
-                    ? CustomColor.primaryLightColor
-                    : Colors.transparent,
-                width: 2,
-              ),
+    return InkWell(
+      onTap: () => controller.updateCategory(title),
+      child: Container(
+        padding: EdgeInsets.symmetric(
+            vertical: Dimensions.paddingSize * 0.5,
+            horizontal: Dimensions.paddingSize * 0.8),
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(
+              color: isActive
+                  ? CustomColor.primaryLightColor
+                  : Colors.transparent,
+              width: 2,
             ),
           ),
-          child: TitleHeading4Widget(
-            text: title,
-            textAlign: TextAlign.center,
-            color: isActive
-                ? CustomColor.primaryLightColor
-                : CustomColor.whiteColor.withOpacity(0.6),
-            fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-            fontSize: Dimensions.headingTextSize3,
-          ),
+        ),
+        child: TitleHeading4Widget(
+          text: title,
+          textAlign: TextAlign.center,
+          color: isActive
+              ? CustomColor.primaryLightColor
+              : CustomColor.whiteColor.withOpacity(0.6),
+          fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+          fontSize: Dimensions.headingTextSize3,
         ),
       ),
     );
@@ -468,16 +477,35 @@ final List<PreHomeCard> clinicCards = [
       return;
     }
     if (card.route == 'home') {
+      bottomNavBarController.activeModule.value = 'SALON';
       bottomNavBarController.selectedIndex.value = 4;
       Get.offAllNamed(Routes.bottomNavigationBar, arguments: 4);
+    } else if (card.route == Routes.parlourListScreen) {
+      bottomNavBarController.activeModule.value = 'SALON';
+      controller.navigateToCard(card.route);
     } else if (card.route == 'clinic_home') {
+      bottomNavBarController.activeModule.value = 'CLINIC';
       Get.toNamed(Routes.clinicHomeScreen);
+    } else if (card.route == Routes.clinicListScreen) {
+      bottomNavBarController.activeModule.value = 'CLINIC';
+      controller.navigateToCard(card.route);
+    } else if (card.route == Routes.gymHomeScreen) {
+      bottomNavBarController.activeModule.value = 'GYM';
+      controller.navigateToCard(card.route);
+    } else if (card.route == Routes.paddleHomeScreen) {
+      bottomNavBarController.activeModule.value = 'PADDLE';
+      controller.navigateToCard(card.route);
     } else if (card.route == 'profile') {
       bottomNavBarController.selectedIndex.value = 3;
       Get.offAllNamed(Routes.bottomNavigationBar, arguments: 3);
     } else if (card.route == 'appointments') {
-      bookingController.isParlourBooking.value =
-          controller.selectedCategory.value != 'CLINIC';
+      if (controller.selectedCategory.value == 'CLINIC') {
+        bookingController.selectedTabIndex.value = 1;
+      } else if (controller.selectedCategory.value == 'LIFESTYLE') {
+        bookingController.selectedTabIndex.value = 2;
+      } else {
+        bookingController.selectedTabIndex.value = 0;
+      }
       bottomNavBarController.selectedIndex.value = 2;
       Get.offAllNamed(Routes.bottomNavigationBar, arguments: 2);
     } else if (card.route == 'about') {

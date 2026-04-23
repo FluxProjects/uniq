@@ -1,5 +1,6 @@
 import 'package:uniq/controller/payment/payment_controller.dart';
 import 'package:uniq/language/language_controller.dart';
+import '../../../backend/local_storage/local_storage.dart';
 
 import '../../../controller/booking_notification/booking_controller.dart';
 import '../../../utils/basic_screen_imports.dart';
@@ -14,15 +15,15 @@ class ScheduleDetailsScreen extends StatelessWidget {
       ? Get.find<PaymentController>()
       : Get.put(PaymentController(), permanent: true);
   late final int index;
-  late final bool isClinic;
+  late final int tabIndex;
 
   ScheduleDetailsScreen({super.key}) {
     if (Get.arguments is Map) {
       index = Get.arguments['index'] ?? 0;
-      isClinic = Get.arguments['isClinic'] ?? false;
+      tabIndex = Get.arguments['tabIndex'] ?? 0;
     } else {
       index = Get.arguments ?? 0;
-      isClinic = false;
+      tabIndex = 0;
     }
   }
 
@@ -46,13 +47,16 @@ class ScheduleDetailsScreen extends StatelessWidget {
       body: Obx(() {
         if (controller.isLoading ||
             controller.isClinicLoading ||
+            controller.isLifestyleLoading ||
             paymentController.isLoading) {
           return const CustomLoadingAPI();
         }
 
-        final bookingData = isClinic
+        final bookingData = tabIndex == 1
             ? controller.clinicBookingModel
-            : controller.bookingModel;
+            : (tabIndex == 2
+                ? controller.lifestyleBookingModel
+                : controller.bookingModel);
         if (bookingData == null ||
             bookingData.data.bookings.isEmpty ||
             index >= bookingData.data.bookings.length) {
@@ -75,7 +79,9 @@ class ScheduleDetailsScreen extends StatelessWidget {
             verticalSpace(Dimensions.heightSize),
             _infoCard(
               context,
-              title: isClinic ? "Clinic Details" : Strings.parlourDetails.tr,
+              title: tabIndex == 1
+                  ? "Clinic Details"
+                  : (tabIndex == 2 ? "Lifestyle Details" : Strings.parlourDetails.tr),
               icon: Icons.store_outlined,
               child: _parlourDetailsWidget(context),
             ),
@@ -145,9 +151,11 @@ class ScheduleDetailsScreen extends StatelessWidget {
   }
 
   Column _parlourDetailsWidget(BuildContext context) {
-    final bookingData = isClinic
+    final bookingData = tabIndex == 1
         ? controller.clinicBookingModel
-        : controller.bookingModel;
+        : (tabIndex == 2
+            ? controller.lifestyleBookingModel
+            : controller.bookingModel);
     final datum = bookingData!.data.bookings[index];
 
     return Column(
@@ -155,13 +163,13 @@ class ScheduleDetailsScreen extends StatelessWidget {
         verticalSpace(Dimensions.heightSize),
         _parlourWidget(
           context,
-          isClinic ? "Clinic Name" : Strings.parlourName.tr,
+          tabIndex == 1 ? "Clinic Name" : (tabIndex == 2 ? "Booking Name" : Strings.parlourName.tr),
           datum.name,
         ),
         _parlourWidget(context, Strings.contact.tr, datum.contact),
         _parlourWidget(
           context,
-          isClinic ? "Clinic Address" : Strings.parlourAddress.tr,
+          tabIndex == 1 ? "Clinic Address" : (tabIndex == 2 ? "Address" : Strings.parlourAddress.tr),
           datum.address,
         ),
       ],
@@ -210,9 +218,11 @@ class ScheduleDetailsScreen extends StatelessWidget {
   }
 
   Column _serviceInformationWidget(BuildContext context) {
-    final bookingData = isClinic
+    final bookingData = tabIndex == 1
         ? controller.clinicBookingModel
-        : controller.bookingModel;
+        : (tabIndex == 2
+            ? controller.lifestyleBookingModel
+            : controller.bookingModel);
     final datum = bookingData!.data.bookings[index];
 
     return Column(
@@ -228,9 +238,11 @@ class ScheduleDetailsScreen extends StatelessWidget {
   }
 
   Column _scheduleInfoWidget(BuildContext context) {
-    final bookingData = isClinic
+    final bookingData = tabIndex == 1
         ? controller.clinicBookingModel
-        : controller.bookingModel;
+        : (tabIndex == 2
+            ? controller.lifestyleBookingModel
+            : controller.bookingModel);
     final datum = bookingData!.data.bookings[index];
 
     return Column(
@@ -252,19 +264,14 @@ class ScheduleDetailsScreen extends StatelessWidget {
   }
 
   Column _paymentInformationWidget(BuildContext context) {
-    final bookingData = isClinic
+    final bookingData = tabIndex == 1
         ? controller.clinicBookingModel
-        : controller.bookingModel;
+        : (tabIndex == 2
+            ? controller.lifestyleBookingModel
+            : controller.bookingModel);
     final datum = bookingData!.data.bookings[index];
 
-    var symbol =
-        paymentController
-            .paymentGatewaysModel
-            ?.data
-            .paymentGateway
-            .first
-            .currencySymbol ??
-        "";
+    var symbol = LocalStorage.getBaseCurrency() ?? "";
 
     return Column(
       children: [

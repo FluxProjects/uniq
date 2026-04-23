@@ -57,10 +57,14 @@ class PaddleCardWidget extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                       horizontalSpace(Dimensions.widthSize * 2),
-                      TitleHeading4Widget(
-                        text: distance,
-                        color: CustomColor.whiteColor.withOpacity(0.6),
-                        fontSize: Dimensions.headingTextSize5,
+                      Flexible(
+                        child: TitleHeading4Widget(
+                          text: distance,
+                          color: CustomColor.whiteColor.withOpacity(0.6),
+                          fontSize: Dimensions.headingTextSize5,
+                          maxLines: 1,
+                          textOverflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                   ),
@@ -92,23 +96,27 @@ class PaddleCardWidget extends StatelessWidget {
     final tags = speciality.split(',').take(3).toList();
     return Row(
       children: tags.map((tag) {
-        return Container(
-          margin: EdgeInsets.only(right: Dimensions.widthSize),
-          padding: EdgeInsets.symmetric(
-            horizontal: Dimensions.paddingSize * 0.6,
-            vertical: Dimensions.paddingSize * 0.2,
-          ),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(Dimensions.radius * 2),
-            border: Border.all(
-              color: CustomColor.primaryLightColor.withOpacity(0.6),
-              width: 1,
+        return Flexible(
+          child: Container(
+            margin: EdgeInsets.only(right: Dimensions.widthSize),
+            padding: EdgeInsets.symmetric(
+              horizontal: Dimensions.paddingSize * 0.6,
+              vertical: Dimensions.paddingSize * 0.2,
             ),
-          ),
-          child: TitleHeading5Widget(
-            text: tag.trim(),
-            color: CustomColor.primaryLightColor,
-            fontSize: Dimensions.headingTextSize6,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(Dimensions.radius * 2),
+              border: Border.all(
+                color: CustomColor.primaryLightColor.withOpacity(0.6),
+                width: 1,
+              ),
+            ),
+            child: TitleHeading5Widget(
+              text: tag.trim(),
+              color: CustomColor.primaryLightColor,
+              fontSize: Dimensions.headingTextSize6,
+              maxLines: 1,
+              textOverflow: TextOverflow.ellipsis,
+            ),
           ),
         );
       }).toList(),

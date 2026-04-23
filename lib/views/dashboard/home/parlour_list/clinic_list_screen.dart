@@ -99,6 +99,7 @@ class _ClinicListScreenState extends State<ClinicListScreen> {
 
   Widget _serviceListWidget() {
     return Obx(() {
+      controller.isFilteredByService.value;
       if (controller.clinicListModel == null) return const SizedBox();
       final int itemCount = controller.isFilteredByService.value
           ? controller.filteredClinics.length

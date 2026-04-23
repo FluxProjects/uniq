@@ -1,4 +1,5 @@
 import '../../../backend/local_storage/local_storage.dart';
+import '../../../backend/model/booking_and_notification/booking_model.dart';
 import '../../../backend/utils/custom_loading_api.dart';
 import '../../../backend/utils/logger.dart';
 import '../../../controller/booking_notification/booking_controller.dart';
@@ -32,9 +33,9 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
     controller = Get.isRegistered<BookingController>()
         ? Get.find<BookingController>()
         : Get.put(BookingController(), permanent: true);
-    controller.isParlourBooking.value = true;
     controller.getParlourListProcess();
     controller.getClinicBookingListProcess();
+    controller.getLifestyleBookingListProcess();
 
     paymentController = Get.isRegistered<PaymentController>()
         ? Get.find<PaymentController>()
@@ -84,8 +85,11 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
     return GradientBackgroundWidget(
       child: RefreshIndicator(
         onRefresh: () async {
-          await controller.getParlourListProcess();
-          await controller.getClinicBookingListProcess();
+          await Future.wait([
+            controller.getParlourListProcess(),
+            controller.getClinicBookingListProcess(),
+            controller.getLifestyleBookingListProcess(),
+          ]);
         },
         child: Padding(
           padding: EdgeInsets.only(
@@ -99,7 +103,7 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
               verticalSpace(Dimensions.heightSize * 0.25),
               Expanded(
                 child: Obx(() {
-                  if (controller.isParlourBooking.value) {
+                  if (controller.selectedTabIndex.value == 0) {
                     if (controller.bookingModel == null) {
                       return controller.isLoading
                           ? const CustomLoadingAPI()
@@ -107,8 +111,9 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
                     }
                     return controller.bookingModel!.data.bookings.isEmpty
                         ? const NoDataFoundWidget()
-                        : _appointmentScheduleWidget(context);
-                  } else {
+                        : _appointmentScheduleWidget(context,
+                            controller.bookingModel!, 0);
+                  } else if (controller.selectedTabIndex.value == 1) {
                     if (controller.clinicBookingModel == null) {
                       return controller.isClinicLoading
                           ? const CustomLoadingAPI()
@@ -117,6 +122,16 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
                     return controller.clinicBookingModel!.data.bookings.isEmpty
                         ? const NoDataFoundWidget()
                         : _clinicAppointmentScheduleWidget(context);
+                  } else {
+                    if (controller.lifestyleBookingModel == null) {
+                      return controller.isLifestyleLoading
+                          ? const CustomLoadingAPI()
+                          : const NoDataFoundWidget();
+                    }
+                    return controller.lifestyleBookingModel!.data.bookings.isEmpty
+                        ? const NoDataFoundWidget()
+                        : _appointmentScheduleWidget(context,
+                            controller.lifestyleBookingModel!, 2);
                   }
                 }),
               ),
@@ -138,22 +153,24 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
         ),
       ),
       child: Row(
-        children: [_tabItem('Salon', true), _tabItem('Clinic', false)],
+        children: [
+          _tabItem('Salon', 0),
+          _tabItem('Clinic', 1),
+          _tabItem('Lifestyle', 2)
+        ],
       ),
     );
   }
 
-  Widget _tabItem(String title, bool isParlourTab) {
+  Widget _tabItem(String title, int tabIndex) {
     return Expanded(
       child: GestureDetector(
         onTap: () {
-          controller.isParlourBooking.value = isParlourTab;
+          controller.selectedTabIndex.value = tabIndex;
         },
         behavior: HitTestBehavior.opaque,
         child: Obx(() {
-          bool isActive = isParlourTab
-              ? controller.isParlourBooking.value
-              : !controller.isParlourBooking.value;
+          bool isActive = controller.selectedTabIndex.value == tabIndex;
           return Container(
             width: double.infinity,
             padding: EdgeInsets.symmetric(
@@ -187,18 +204,12 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
     );
   }
 
-  Widget _appointmentScheduleWidget(BuildContext context) {
-    if (controller.bookingModel == null) return const SizedBox.shrink();
-    var data = controller.bookingModel!.data.bookings;
+  Widget _appointmentScheduleWidget(
+      BuildContext context, BookingModel model, int tabIndex) {
+    var data = model.data.bookings;
     var imagePath =
-        "${controller.bookingModel!.data.imagePath.baseUrl}/${controller.bookingModel!.data.imagePath.pathLocation}";
-    var currency =
-        paymentController
-            .paymentGatewaysModel
-            ?.data
-            .paymentGateway[0]
-            .currencySymbol ??
-        "";
+        "${model.data.imagePath.baseUrl}/${model.data.imagePath.pathLocation}";
+    var currency = LocalStorage.getBaseCurrency() ?? "";
     return ListView.builder(
       padding: EdgeInsets.zero,
       physics: const AlwaysScrollableScrollPhysics(),
@@ -208,7 +219,10 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
         onTap: () {
           Get.toNamed(
             Routes.scheduleDetailsScreen,
-            arguments: {'index': data.length - index - 1, 'isClinic': false},
+            arguments: {
+              'index': data.length - index - 1,
+              'tabIndex': tabIndex
+            },
           );
         },
         child: Container(
@@ -332,7 +346,10 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
         onTap: () {
           Get.toNamed(
             Routes.scheduleDetailsScreen,
-            arguments: {'index': data.length - index - 1, 'isClinic': true},
+            arguments: {
+              'index': data.length - index - 1,
+              'tabIndex': 1
+            },
           );
         },
         child: Container(

@@ -33,8 +33,8 @@ class ApiEndpoint {
   static String clinicListURL = '/v1/clinic-list'.addBaseURl();
   static String clinicDetailsURL = '/v1/clinic-details'
       .addBaseURl(); // Add /{slug} when calling
-  static String bookingListURL = '/v1/user/my-booking/'.addBaseURl();
-  static String clinicBookingListURL = '/v1/user/clinic-booking/'.addBaseURl();
+  static String bookingListURL = '/v1/user/my-booking'.addBaseURl();
+  static String clinicBookingListURL = '/v1/user/clinic-booking'.addBaseURl();
   static String notificationListURL = '/v1/user/notification'.addBaseURl();
   static String parlourServiceURL = '/v1/schedule-service'.addBaseURl();
   static String clinicServiceURL = '/v1/clinic-schedule-service'.addBaseURl();

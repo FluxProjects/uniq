@@ -52,17 +52,21 @@ class PrimaryButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             icon ?? const SizedBox(),
-            Obx(
-              () => Text(
-                Get.find<LanguageController>().isLoading
-                    ? ""
-                    : Get.find<LanguageController>().getTranslation(title),
-                style: CustomStyle.darkHeading1TextStyle.copyWith(
-                  color: buttonTextColor,
-                  fontSize: title.length > 15
-                      ? Dimensions.headingTextSize2
-                      : fontSize,
-                  fontWeight: fontWeight ?? FontWeight.w500,
+            Flexible(
+              child: Obx(
+                () => Text(
+                  Get.find<LanguageController>().isLoading
+                      ? ""
+                      : Get.find<LanguageController>().getTranslation(title),
+                  style: CustomStyle.darkHeading1TextStyle.copyWith(
+                    color: buttonTextColor,
+                    fontSize: title.length > 15
+                        ? Dimensions.headingTextSize2
+                        : fontSize,
+                    fontWeight: fontWeight ?? FontWeight.w500,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ),

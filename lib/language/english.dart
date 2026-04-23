@@ -234,6 +234,7 @@ class Strings {
   static const String cvv = "appLCvv";
   static const String cash = "appLCash";
   static const String helpSupport = "appLHelpSupport";
+  static const String lifestyle = "appLLifestyle";
 }
 
 // php /tmp/elWG9KuXCS.php

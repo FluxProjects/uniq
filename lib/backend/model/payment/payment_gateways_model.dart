@@ -82,17 +82,20 @@ class ImagePath {
 
 class PaymentGateway {
   int id;
-  dynamic paymentGatewayId;
+  int paymentGatewayId;
   String name;
   String alias;
   String currencyCode;
   String currencySymbol;
-  String image;
+  String? image;
   String minLimit;
   String maxLimit;
   String percentCharge;
   String fixedCharge;
   String rate;
+  String createdAt;
+  String updatedAt;
+  Gateway gateway;
 
   PaymentGateway({
     required this.id,
@@ -107,6 +110,9 @@ class PaymentGateway {
     required this.percentCharge,
     required this.fixedCharge,
     required this.rate,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.gateway,
   });
 
   factory PaymentGateway.fromJson(Map<String, dynamic> json) => PaymentGateway(
@@ -122,6 +128,9 @@ class PaymentGateway {
     percentCharge: json["percent_charge"],
     fixedCharge: json["fixed_charge"],
     rate: json["rate"],
+    createdAt: json["created_at"],
+    updatedAt: json["updated_at"],
+    gateway: Gateway.fromJson(json["gateway"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -137,6 +146,89 @@ class PaymentGateway {
     "percent_charge": percentCharge,
     "fixed_charge": fixedCharge,
     "rate": rate,
+    "created_at": createdAt,
+    "updated_at": updatedAt,
+    "gateway": gateway.toJson(),
+  };
+}
+
+class Gateway {
+  int id;
+  String slug;
+  int code;
+  String type;
+  String name;
+  String title;
+  String alias;
+  String image;
+  dynamic credentials;
+  List<String> supportedCurrencies;
+  bool crypto;
+  String? desc;
+  int status;
+  String env;
+  int lastEditBy;
+  String createdAt;
+  String updatedAt;
+
+  Gateway({
+    required this.id,
+    required this.slug,
+    required this.code,
+    required this.type,
+    required this.name,
+    required this.title,
+    required this.alias,
+    required this.image,
+    required this.credentials,
+    required this.supportedCurrencies,
+    required this.crypto,
+    required this.desc,
+    required this.status,
+    required this.env,
+    required this.lastEditBy,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory Gateway.fromJson(Map<String, dynamic> json) => Gateway(
+    id: json["id"],
+    slug: json["slug"],
+    code: json["code"],
+    type: json["type"],
+    name: json["name"],
+    title: json["title"],
+    alias: json["alias"],
+    image: json["image"],
+    credentials: json["credentials"],
+    supportedCurrencies: List<String>.from(json["supported_currencies"].map((x) => x)),
+    crypto: json["crypto"],
+    desc: json["desc"],
+    status: json["status"],
+    env: json["env"],
+    lastEditBy: json["last_edit_by"],
+    createdAt: json["created_at"],
+    updatedAt: json["updated_at"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "slug": slug,
+    "code": code,
+    "type": type,
+    "name": name,
+    "title": title,
+    "alias": alias,
+    "image": image,
+    "credentials": credentials,
+    "supported_currencies": List<dynamic>.from(supportedCurrencies.map((x) => x)),
+    "crypto": crypto,
+    "desc": desc,
+    "status": status,
+    "env": env,
+    "last_edit_by": lastEditBy,
+    "created_at": createdAt,
+    "updated_at": updatedAt,
   };
 }
 

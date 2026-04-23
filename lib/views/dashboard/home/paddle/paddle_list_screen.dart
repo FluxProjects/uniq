@@ -99,6 +99,7 @@ class _PaddleListScreenState extends State<PaddleListScreen> {
 
   Widget _serviceListWidget() {
     return Obx(() {
+      controller.isFilteredByService.value;
       if (controller.paddleListModel == null) return const SizedBox();
       final int itemCount = controller.isFilteredByService.value
           ? controller.filteredPaddles.length

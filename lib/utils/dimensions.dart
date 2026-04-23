@@ -29,6 +29,7 @@ class Dimensions {
   static double headingTextSize4 = 14.00.sp;
   static double headingTextSize5 = 12.00.sp;
   static double headingTextSize6 = 10.00.sp;
+  static double smallestTextSize = 8.00.sp;
 
   // radius size
   static double radius = 10.00.r;

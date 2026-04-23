@@ -211,6 +211,8 @@ class ClinicHomeScreenController extends GetxController {
 
     if (picked != null && picked != selectedDate.value) {
       selectedDate.value = picked;
+      available.value = false;
+      isAvailableSlotSelected.value = -1;
 
       checkClinicScheduleProcess(
         DateFormat('dd MMMM, yyyy').format(selectedDate.value),
@@ -335,6 +337,7 @@ class ClinicHomeScreenController extends GetxController {
           availableSlot.clear();
           scheduleId.clear();
           maxClientList.clear();
+          available.value = false;
           isAvailableSlotSelected.value = -1;
           selectedIndices.clear();
 
@@ -564,7 +567,7 @@ class ClinicHomeScreenController extends GetxController {
           update();
         });
 
-    Get.to(() => ClinicListScreen());
+    Get.toNamed(Routes.clinicListScreen);
   }
 
   void clearFilter() {

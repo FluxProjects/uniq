@@ -22,6 +22,7 @@ class BookingController extends GetxController {
     getGymBookingListProcess();
     log.i('Calling getPaddleBookingListProcess...');
     getPaddleBookingListProcess();
+    getLifestyleBookingListProcess();
   }
 
   /// >> set loading process & booking list model
@@ -48,9 +49,13 @@ class BookingController extends GetxController {
   final _isPaddleLoading = false.obs;
   BookingModel? _paddleBookingModel;
   bool get isPaddleLoading => _isPaddleLoading.value;
-  BookingModel? get paddleBookingModel => _paddleBookingModel;
+  // lifestyle bookings
+  final _isLifestyleLoading = false.obs;
+  BookingModel? _lifestyleBookingModel;
+  bool get isLifestyleLoading => _isLifestyleLoading.value;
+  BookingModel? get lifestyleBookingModel => _lifestyleBookingModel;
 
-  final RxBool isParlourBooking = true.obs;
+  final RxInt selectedTabIndex = 0.obs;
 
   ///* Get booking info api process
   Future<BookingModel?> getParlourListProcess() async {
@@ -245,5 +250,40 @@ class BookingController extends GetxController {
           update();
         });
     return _paddleBookingModel;
+  }
+
+  ///* Get combined Lifestyle (Gym + Paddle) booking process
+  Future<BookingModel?> getLifestyleBookingListProcess() async {
+    log.i('🟤🟤🟤 getLifestyleBookingListProcess started 🟤🟤🟤');
+    _isLifestyleLoading.value = true;
+    update();
+
+    await BookingAndNotificationServices.getBookingDataApi()
+        .then((value) {
+          if (value != null) {
+            var filteredBookings = value.data.bookings
+                .where((b) =>
+                    b.type.toLowerCase() == 'gym' ||
+                    b.type.toLowerCase() == 'paddle')
+                .toList();
+
+            _lifestyleBookingModel = BookingModel(
+              message: value.message,
+              type: value.type,
+              data: BookingData(
+                bookings: filteredBookings,
+                imagePath: value.data.imagePath,
+              ),
+            );
+          }
+          _isLifestyleLoading.value = false;
+          update();
+        })
+        .catchError((onError) {
+          log.e('❌ Error in getLifestyleBookingListProcess: $onError');
+          _isLifestyleLoading.value = false;
+          update();
+        });
+    return _lifestyleBookingModel;
   }
 }

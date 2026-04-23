@@ -103,6 +103,8 @@ class LanguageController extends GetxController {
       return 'Cancel';
     } else if (key == 'appLOkay') {
       return 'Okay';
+    } else if (key == 'appLLifestyle') {
+      return 'Lifestyle';
     }
 
     if (languages.isEmpty) {

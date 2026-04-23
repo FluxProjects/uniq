@@ -35,10 +35,14 @@ class ScheduleBookScreenMobile extends StatelessWidget {
             children: [
               Icon(Icons.event_note, color: CustomColor.primaryLightColor),
               horizontalSpace(Dimensions.widthSize),
-              TitleHeading2Widget(
-                text: controller.selectedParlour?.name ?? Strings.appName,
-                color: CustomColor.primaryLightColor,
-                fontWeight: FontWeight.bold,
+              Flexible(
+                child: TitleHeading2Widget(
+                  text: controller.selectedParlour?.name ?? Strings.appName,
+                  color: CustomColor.primaryLightColor,
+                  fontWeight: FontWeight.bold,
+                  textOverflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                ),
               ),
             ],
           ),
@@ -251,7 +255,9 @@ class ScheduleBookScreenMobile extends StatelessWidget {
                       controller.isAvailableSlotSelected.value = index;
                       controller.available.value = true;
                     } else {
-                      CustomSnackBar.error(Strings.timeNotAvailable.tr);
+                      if (controller.selectedIndices.isNotEmpty) {
+                        CustomSnackBar.error(Strings.timeNotAvailable.tr);
+                      }
                     }
                   },
                   containerColor:
@@ -296,7 +302,11 @@ class ScheduleBookScreenMobile extends StatelessWidget {
                 title: Strings.bookAppointment.tr,
                 fontSize: Dimensions.headingTextSize3,
                 onPressed: () {
-                  if (controller.available.value) {
+                  if (controller.selectedIndices.isEmpty) {
+                    CustomSnackBar.error("Please select a service first");
+                  } else if (controller.isAvailableSlotSelected.value == -1) {
+                    CustomSnackBar.error("Please select a time slot");
+                  } else if (controller.available.value) {
                     controller.checkoutParlourProcess();
                   } else {
                     CustomSnackBar.error(Strings.timeNotAvailable.tr);
@@ -408,9 +418,12 @@ class ScheduleBookScreenMobile extends StatelessWidget {
                       size: 18,
                     ),
                     horizontalSpace(Dimensions.widthSize * 0.5),
-                    TitleHeading4Widget(
-                      text: "2.5 km",
-                      color: CustomColor.whiteColor.withOpacity(0.6),
+                    Flexible(
+                      child: TitleHeading4Widget(
+                        text: "2.5 km",
+                        color: CustomColor.whiteColor.withOpacity(0.6),
+                        textOverflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ],
                 ),

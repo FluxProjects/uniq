@@ -99,6 +99,7 @@ class _GymListScreenState extends State<GymListScreen> {
 
   Widget _serviceListWidget() {
     return Obx(() {
+      controller.isFilteredByService.value;
       if (controller.gymListModel == null) return const SizedBox();
       final int itemCount = controller.isFilteredByService.value
           ? controller.filteredGyms.length

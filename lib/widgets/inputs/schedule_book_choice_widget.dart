@@ -44,12 +44,16 @@ class ScheduleBookChoiceWidget extends StatelessWidget {
         child: Row(
           mainAxisSize: mainMin,
           children: [
-            Text(
-              primaryText,
-              style: CustomStyle.darkHeading4TextStyle.copyWith(
-                fontSize: fontSize,
-                fontWeight: FontWeight.bold,
-                color: textColor,
+            Flexible(
+              child: Text(
+                primaryText,
+                style: CustomStyle.darkHeading4TextStyle.copyWith(
+                  fontSize: fontSize,
+                  fontWeight: FontWeight.bold,
+                  color: textColor,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
             horizontalSpace(Dimensions.widthSize),

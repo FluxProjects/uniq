@@ -145,20 +145,20 @@ class PaddleList {
   });
 
   factory PaddleList.fromJson(Map<String, dynamic> json) => PaddleList(
-    id: json["id"],
-    areaId: json["area_id"],
-    slug: json["slug"],
-    name: json["name"],
-    managerName: json["manager_name"],
-    experience: json["experience"],
-    speciality: json["speciality"],
-    contact: json["contact"],
-    address: json["address"],
-    offDays: json["off_days"],
-    numberOfDates: json["number_of_dates"],
-    image: json["image"],
-    status: json["status"],
-    createdAt: DateTime.parse(json["created_at"]),
+    id: json["id"] ?? 0,
+    areaId: json["area_id"] ?? 0,
+    slug: json["slug"] ?? "",
+    name: json["name"] ?? "",
+    managerName: json["manager_name"] ?? "",
+    experience: json["experience"] ?? "",
+    speciality: json["speciality"] ?? "",
+    contact: json["contact"] ?? "",
+    address: json["address"] ?? "",
+    offDays: json["off_days"] ?? "",
+    numberOfDates: json["number_of_dates"] ?? 0,
+    image: json["image"] ?? "",
+    status: json["status"] ?? 0,
+    createdAt: json["created_at"] != null ? DateTime.parse(json["created_at"]) : DateTime.now(),
   );
 
   Map<String, dynamic> toJson() => {

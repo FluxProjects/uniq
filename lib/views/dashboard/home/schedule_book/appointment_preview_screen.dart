@@ -168,7 +168,7 @@ class AppointmentPreviewScreen extends StatelessWidget {
     );
   }
 
-  GridView _paymentOptionsWidget(BuildContext context) {
+  Widget _paymentOptionsWidget(BuildContext context) {
     if (paymentController.paymentGatewaysModel == null) {
       return GridView.count(
         crossAxisCount: 1,
@@ -178,8 +178,20 @@ class AppointmentPreviewScreen extends StatelessWidget {
     }
     var data = paymentController.paymentGatewaysModel!.data.paymentGateway;
 
+    var baseUrl = paymentController.paymentGatewaysModel!.data.imagePath.baseUrl;
+    var pathLocation =
+        paymentController.paymentGatewaysModel!.data.imagePath.pathLocation;
     var imagePath =
-        "${paymentController.paymentGatewaysModel!.data.imagePath.baseUrl}/${paymentController.paymentGatewaysModel!.data.imagePath.pathLocation}";
+        "${baseUrl.replaceAll(RegExp(r'/$'), '')}/${pathLocation.replaceAll(RegExp(r'^/|/$'), '')}";
+
+    if (data.isEmpty) {
+      return Center(
+        child: TitleHeading4Widget(
+          text: "No payment methods available",
+          color: CustomColor.whiteColor,
+        ),
+      );
+    }
     return GridView.builder(
       padding: EdgeInsets.zero,
       shrinkWrap: true,
@@ -188,7 +200,7 @@ class AppointmentPreviewScreen extends StatelessWidget {
         crossAxisCount: 2,
         crossAxisSpacing: 10.0,
         mainAxisSpacing: 10.0,
-        childAspectRatio: 18 / 5,
+        childAspectRatio: 18 / 6,
       ),
       itemCount: data.length,
       itemBuilder: (BuildContext context, int index) {
@@ -199,6 +211,8 @@ class AppointmentPreviewScreen extends StatelessWidget {
               paymentController.selectIndex.value = index;
             },
             child: Container(
+              padding:
+                  EdgeInsets.symmetric(vertical: Dimensions.heightSize * 0.5),
               decoration: BoxDecoration(
                 color: paymentController.selectIndex.value == index
                     ? CustomColor.primaryLightColor.withValues(alpha: 0.2)
@@ -216,18 +230,30 @@ class AppointmentPreviewScreen extends StatelessWidget {
                 children: [
                   horizontalSpace(Dimensions.widthSize),
                   Image.network(
-                    "$imagePath/${gateway.image}",
-                    height: 25,
-                    width: 25,
+                    "$imagePath/${gateway.gateway.image}",
+                    height: 35,
+                    width: 35,
                   ),
-                  TitleHeading5Widget(
-                    textAlign: TextAlign.center,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: Dimensions.widthSize * 0.5,
+                  horizontalSpace(Dimensions.widthSize * 0.5),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        TitleHeading5Widget(
+                          text: gateway.gateway.name,
+                          color: CustomColor.primaryLightColor,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        Text(
+                          gateway.name,
+                          style: TextStyle(
+                            fontSize: Dimensions.smallestTextSize,
+                            color: CustomColor.whiteColor.withValues(alpha: 0.6),
+                          ),
+                        ),
+                      ],
                     ),
-                    text: gateway.name,
-                    color: CustomColor.primaryLightColor,
-                    fontWeight: FontWeight.bold,
                   ),
                 ],
               ),

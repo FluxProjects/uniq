@@ -208,6 +208,8 @@ class HomeScreenController extends GetxController {
 
     if (picked != null && picked != selectedDate.value) {
       selectedDate.value = picked;
+      available.value = false;
+      isAvailableSlotSelected.value = -1;
 
       checkScheduleProcess(
         DateFormat('dd MMMM, yyyy').format(selectedDate.value),
@@ -330,6 +332,7 @@ class HomeScreenController extends GetxController {
           availableSlot.clear();
           scheduleId.clear();
           maxClientList.clear();
+          available.value = false;
           isAvailableSlotSelected.value = -1;
           selectedIndices.clear();
 
@@ -549,7 +552,7 @@ class HomeScreenController extends GetxController {
           update();
         });
 
-    Get.to(() => ParlourListScreen());
+    Get.toNamed(Routes.parlourListScreen);
   }
 
   void clearFilter() {
