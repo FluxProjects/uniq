@@ -1,4 +1,4 @@
-package net.appdevs.uniq
+package com.uniq.qa
 
 import io.flutter.embedding.android.FlutterActivity
 
