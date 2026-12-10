@@ -105,7 +105,7 @@ class HomeScreenController extends GetxController {
 
   final List<Item> serviceList = [];
 
-  final List<IconData> icons = [
+  final List<FaIconData> icons = [
     FontAwesomeIcons.scissors,
     FontAwesomeIcons.planeDeparture,
     FontAwesomeIcons.scissors,

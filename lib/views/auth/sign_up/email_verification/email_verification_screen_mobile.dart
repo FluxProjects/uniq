@@ -122,15 +122,16 @@ class EmailVerificationScreenMobile extends StatelessWidget {
         top: Dimensions.heightSize * 2.5,
         bottom: Dimensions.heightSize,
       ),
-      child: Row(
-        mainAxisAlignment: mainCenter,
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: Dimensions.widthSize * .50,
         children: [
           TitleHeading5Widget(
             text: Strings.didNotGetCode.tr,
             fontWeight: FontWeight.w900,
             opacity: 0.60,
           ),
-          horizontalSpace(Dimensions.widthSize * .50),
           Obx(
             () => codeVerificationController.resendLoading
                 ? const CustomLoadingAPI()

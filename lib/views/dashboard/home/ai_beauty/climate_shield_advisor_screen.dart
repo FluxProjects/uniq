@@ -20,6 +20,8 @@ class ClimateShieldAdvisorScreen extends StatelessWidget {
           text: 'Climate-Shield Advisor',
           fontWeight: FontWeight.bold,
           color: CustomColor.primaryLightColor,
+          maxLines: 1,
+          textOverflow: TextOverflow.ellipsis,
         ),
         backgroundColor: CustomColor.transparentColor,
         elevation: 0,

@@ -57,13 +57,17 @@ class _GymListScreenState extends State<GymListScreen> {
             children: [
               Icon(Icons.fitness_center, color: CustomColor.primaryLightColor),
               horizontalSpace(Dimensions.widthSize),
-              Obx(() => TitleHeading2Widget(
-                text: controller.isFilteredByService.value
-                    ? 'Gyms for ${controller.selectedServiceName}'
-                    : 'Gym Bookings',
-                color: CustomColor.primaryLightColor,
-                fontWeight: FontWeight.bold,
-              )),
+              Flexible(
+                child: Obx(() => TitleHeading2Widget(
+                  text: controller.isFilteredByService.value
+                      ? 'Gyms for ${controller.selectedServiceName}'
+                      : 'Gym Bookings',
+                  color: CustomColor.primaryLightColor,
+                  fontWeight: FontWeight.bold,
+                  maxLines: 1,
+                  textOverflow: TextOverflow.ellipsis,
+                )),
+              ),
             ],
           ),
           backgroundColor: CustomColor.transparentColor,

@@ -34,10 +34,11 @@ class PrimaryTextAreaInputWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        SizedBox(
-          height: height,
-          width: double.infinity,
-          child: TextFormField(
+        ConstrainedBox(
+          constraints: BoxConstraints(minHeight: height),
+          child: SizedBox(
+            width: double.infinity,
+            child: TextFormField(
             style: Get.isDarkMode
                 ? CustomStyle.darkHeading3TextStyle
                 : CustomStyle.lightHeading3TextStyle,
@@ -108,6 +109,7 @@ class PrimaryTextAreaInputWidget extends StatelessWidget {
                     ),
             ),
           ),
+        ),
         ),
         // CustomSize.heightBetween()
       ],

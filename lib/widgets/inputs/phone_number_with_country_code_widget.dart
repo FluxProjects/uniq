@@ -47,33 +47,35 @@ class PhoneNumberWithCountryCodeInputWidget extends StatelessWidget {
         child: Row(
           mainAxisAlignment: mainStart,
           children: [
-            Obx(
-              () =>
-                  basicSettingController.isCountryLoading ||
-                      basicSettingController.isLoading
-                  ? Container()
-                  : CountryCodePicker(
-                      initialSelection: 'US',
-                      showFlag: false,
-                      showOnlyCountryWhenClosed: true,
-                      showCountryOnly: true,
-                      onChanged: (val) {
-                        controller.text = val.name!;
-                      },
-                      countryList: basicSettingController.jsonList,
-                      padding: EdgeInsets.zero,
-                      dialogBackgroundColor: Theme.of(context).primaryColor,
+            Expanded(
+              child: Obx(
+                () =>
+                    basicSettingController.isCountryLoading ||
+                        basicSettingController.isLoading
+                    ? Container()
+                    : CountryCodePicker(
+                        initialSelection: 'US',
+                        showFlag: false,
+                        showOnlyCountryWhenClosed: true,
+                        showCountryOnly: true,
+                        onChanged: (val) {
+                          controller.text = val.name!;
+                        },
+                        countryList: basicSettingController.jsonList,
+                        padding: EdgeInsets.zero,
+                        dialogBackgroundColor: Theme.of(context).primaryColor,
 
-                      showFlagDialog: false,
-                      showDropDownButton: false,
-                      textStyle: TextStyle(
-                        color: Get.isDarkMode
-                            ? CustomColor.primaryDarkTextColor.withValues(
-                                alpha: .20,
-                              )
-                            : CustomColor.primaryLightColor,
+                        showFlagDialog: false,
+                        showDropDownButton: false,
+                        textStyle: TextStyle(
+                          color: Get.isDarkMode
+                              ? CustomColor.primaryDarkTextColor.withValues(
+                                  alpha: .20,
+                                )
+                              : CustomColor.primaryLightColor,
+                        ),
                       ),
-                    ),
+              ),
             ),
           ],
         ),

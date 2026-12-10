@@ -25,7 +25,7 @@ class DrawerItemsLanguage extends StatelessWidget {
           : CustomColor.primaryLightColor.withValues(alpha: .60),
       child: Container(
         margin: EdgeInsets.symmetric(vertical: Dimensions.paddingSize * .25),
-        height: Dimensions.heightSize * 2.5,
+        constraints: BoxConstraints(minHeight: Dimensions.heightSize * 2.5),
         child: Row(
           children: [
             Expanded(
@@ -52,6 +52,8 @@ class DrawerItemsLanguage extends StatelessWidget {
                     ? const Text('')
                     : Text(
                         Get.find<LanguageController>().getTranslation(text),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.josefinSans(
                           fontWeight: FontWeight.w500,
                           fontSize: 16.sp,
@@ -59,7 +61,14 @@ class DrawerItemsLanguage extends StatelessWidget {
                       ),
               ),
             ),
-            Expanded(flex: 1, child: ChangeLanguageWidget(isHome: true)),
+            Expanded(
+              flex: 1,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerRight,
+                child: ChangeLanguageWidget(isHome: true),
+              ),
+            ),
           ],
         ),
       ),

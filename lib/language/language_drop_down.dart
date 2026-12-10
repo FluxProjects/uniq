@@ -32,6 +32,7 @@ class ChangeLanguageWidget extends StatelessWidget {
 
   DropdownButton<String> _dropDown(BuildContext context) {
     return DropdownButton<String>(
+      isDense: isHome,
       dropdownColor: CustomColor.primaryLightColor,
       value: _languageController.selectedLanguage.value,
       underline: isHome ? Container() : null,

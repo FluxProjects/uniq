@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -19,6 +21,10 @@ class OtpInputTextFieldWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double fieldWidth = math.min(
+      48.0,
+      (MediaQuery.sizeOf(context).width - 64) / 7,
+    );
     return PinCodeTextField(
       cursorColor: CustomColor.whiteColor,
       controller: controller,
@@ -54,8 +60,8 @@ class OtpInputTextFieldWidget extends StatelessWidget {
         inactiveFillColor: CustomColor.primaryLightColor,
         activeFillColor: CustomColor.primaryLightColor,
         selectedFillColor: CustomColor.primaryLightColor,
-        fieldHeight: 50,
-        fieldWidth: 48,
+        fieldHeight: math.min(50.0, fieldWidth + 2),
+        fieldWidth: fieldWidth,
         borderWidth: 2,
         fieldOuterPadding: const EdgeInsets.all(1),
       ),

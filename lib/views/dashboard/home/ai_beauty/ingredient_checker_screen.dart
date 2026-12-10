@@ -19,6 +19,8 @@ class IngredientCheckerScreen extends StatelessWidget {
               : 'Ingredient Checker',
           fontWeight: FontWeight.bold,
           color: CustomColor.primaryLightColor,
+          maxLines: 1,
+          textOverflow: TextOverflow.ellipsis,
         ),
         backgroundColor: CustomColor.transparentColor,
         elevation: 0,
@@ -392,12 +394,14 @@ class IngredientCheckerScreen extends StatelessWidget {
                 color: CustomColor.primaryLightColor,
               ),
               SizedBox(width: 12.w),
-              Text(
-                'Safety Analysis Complete',
-                style: TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.w600,
-                  color: CustomColor.primaryLightColor,
+              Expanded(
+                child: Text(
+                  'Safety Analysis Complete',
+                  style: TextStyle(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w600,
+                    color: CustomColor.primaryLightColor,
+                  ),
                 ),
               ),
             ],
@@ -561,12 +565,14 @@ class IngredientCheckerScreen extends StatelessWidget {
         children: [
           Icon(Icons.eco, size: 20.sp, color: Colors.green),
           SizedBox(width: 6.w),
-          Text(
-            alternative,
-            style: TextStyle(
-              fontSize: 14.sp,
-              color: Colors.green,
-              fontWeight: FontWeight.w500,
+          Flexible(
+            child: Text(
+              alternative,
+              style: TextStyle(
+                fontSize: 14.sp,
+                color: Colors.green,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
         ],

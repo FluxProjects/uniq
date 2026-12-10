@@ -19,6 +19,8 @@ class BeautyCoachScreen extends GetView<BeautyCoachController> {
           text: 'Beauty Coach',
           fontWeight: FontWeight.bold,
           color: CustomColor.primaryLightColor,
+          maxLines: 1,
+          textOverflow: TextOverflow.ellipsis,
         ),
         backgroundColor: CustomColor.transparentColor,
         elevation: 0,

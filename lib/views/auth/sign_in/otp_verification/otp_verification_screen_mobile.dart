@@ -122,15 +122,16 @@ class OtpVerificationScreenMobile extends StatelessWidget {
         top: Dimensions.marginSizeVertical * .75,
         bottom: Dimensions.marginSizeVertical,
       ),
-      child: Row(
-        mainAxisAlignment: mainCenter,
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: Dimensions.widthSize * .50,
         children: [
           TitleHeading5Widget(
             text: Strings.didNotGetCode.tr,
             opacity: 0.60,
             fontWeight: FontWeight.normal,
           ),
-          horizontalSpace(Dimensions.widthSize * .50),
           InkWell(
             onTap: controller.resendCode,
             child: TitleHeading5Widget(

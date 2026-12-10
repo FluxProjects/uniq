@@ -106,7 +106,7 @@ final List<PreHomeCard> clinicCards = [
       route: Routes.styleRecommenderScreen,
     ),
     PreHomeCard(
-      icon: FontAwesomeIcons.flask,
+      icon: Icons.science_outlined,
       label: 'Ingredients',
       route: Routes.ingredientCheckerScreen,
     ),
@@ -126,7 +126,7 @@ final List<PreHomeCard> clinicCards = [
       route: Routes.pollutionGuardAdvisorScreen,
     ),
     PreHomeCard(
-      icon: FontAwesomeIcons.handSparkles,
+      icon: Icons.brush_outlined,
       label: 'Nail Art',
       route: Routes.nailArtGeneratorScreen,
     ),
@@ -177,7 +177,7 @@ final List<PreHomeCard> clinicCards = [
       body: SafeArea(
         child: Stack(
           children: [
-            _buildStarfield(),
+            _buildStarfield(context),
             Column(
               children: [
                 _buildTopNavigation(context),
@@ -383,6 +383,7 @@ final List<PreHomeCard> clinicCards = [
           borderRadius: BorderRadius.circular(Dimensions.radius * 0.6),
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
@@ -399,6 +400,7 @@ final List<PreHomeCard> clinicCards = [
                 fontWeight: FontWeight.w500,
                 textAlign: TextAlign.center,
                 maxLines: 2,
+                textOverflow: TextOverflow.ellipsis,
               ),
             ),
           ],
@@ -422,36 +424,39 @@ final List<PreHomeCard> clinicCards = [
           ),
         ),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          _buildBottomNavIcon(
-            Icons.call_outlined,
-            false,
-            onTap: () async {
-              final Uri launchUri = Uri.parse('tel:+97444123456');
-              if (!await launchUrl(launchUri)) {
-                debugPrint('Could not launch $launchUri');
-              }
-            },
-          ),
-          _buildBottomNavIcon(
-            FontAwesomeIcons.whatsapp,
-            false,
-            onTap: () async {
-              final Uri launchUri = Uri.parse('https://wa.me/97444123456');
-              if (!await launchUrl(launchUri)) {
-                debugPrint('Could not launch $launchUri');
-              }
-            },
-          ),
-        ],
+      child: SafeArea(
+        top: false,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            _buildBottomNavIcon(
+              Icons.call_outlined,
+              false,
+              onTap: () async {
+                final Uri launchUri = Uri.parse('tel:+97444123456');
+                if (!await launchUrl(launchUri)) {
+                  debugPrint('Could not launch $launchUri');
+                }
+              },
+            ),
+            _buildBottomNavIcon(
+              FontAwesomeIcons.whatsapp,
+              false,
+              onTap: () async {
+                final Uri launchUri = Uri.parse('https://wa.me/97444123456');
+                if (!await launchUrl(launchUri)) {
+                  debugPrint('Could not launch $launchUri');
+                }
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildBottomNavIcon(
-    IconData icon,
+    Object icon,
     bool isActive, {
     VoidCallback? onTap,
   }) {
@@ -459,11 +464,17 @@ final List<PreHomeCard> clinicCards = [
       onTap: onTap,
       child: Container(
         padding: EdgeInsets.all(Dimensions.paddingSize * 0.4),
-        child: Icon(
-          icon,
-          size: Dimensions.iconSizeLarge * 0.9,
-          color: CustomColor.primaryLightColor,
-        ),
+        child: icon is IconData
+            ? Icon(
+                icon,
+                size: Dimensions.iconSizeLarge * 0.9,
+                color: CustomColor.primaryLightColor,
+              )
+            : FaIcon(
+                icon as FaIconData,
+                size: Dimensions.iconSizeLarge * 0.9,
+                color: CustomColor.primaryLightColor,
+              ),
       ),
     );
   }
@@ -531,13 +542,14 @@ final List<PreHomeCard> clinicCards = [
     }
   }
 
-  Widget _buildStarfield() {
+  Widget _buildStarfield(BuildContext context) {
+    final Size screenSize = MediaQuery.sizeOf(context);
     return Stack(
       children: List.generate(
         30,
         (index) => Positioned(
-          left: starPositions[index]['x']! * MediaQuery.of(Get.context!).size.width,
-          top: starPositions[index]['y']! * MediaQuery.of(Get.context!).size.height,
+          left: starPositions[index]['x']! * screenSize.width,
+          top: starPositions[index]['y']! * screenSize.height,
           child: AnimatedOpacity(
             opacity: 0.7,
             duration: Duration(milliseconds: 800 + (index * 100)),

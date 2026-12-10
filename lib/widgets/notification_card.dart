@@ -89,12 +89,15 @@ class NotificationCardWidget extends StatelessWidget {
                       color: CustomColor.primaryLightColor.withOpacity(0.7),
                     ),
                     horizontalSpace(Dimensions.widthSize * 0.4),
-                    TitleHeading5Widget(
-                      text: schedule,
-                      maxLines: 1,
-                      fontWeight: FontWeight.w400,
-                      color: CustomColor.whiteColor.withOpacity(0.55),
-                      fontSize: Dimensions.headingTextSize6,
+                    Flexible(
+                      child: TitleHeading5Widget(
+                        text: schedule,
+                        maxLines: 1,
+                        textOverflow: TextOverflow.ellipsis,
+                        fontWeight: FontWeight.w400,
+                        color: CustomColor.whiteColor.withOpacity(0.55),
+                        fontSize: Dimensions.headingTextSize6,
+                      ),
                     ),
                   ],
                 ),
@@ -103,25 +106,29 @@ class NotificationCardWidget extends StatelessWidget {
           ),
           horizontalSpace(Dimensions.widthSize * 0.5),
           // Status badge
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: Dimensions.paddingSize * 0.4,
-              vertical: Dimensions.heightSize * 0.25,
-            ),
-            decoration: BoxDecoration(
-              color: CustomColor.primaryLightColor.withOpacity(0.15),
-              borderRadius: BorderRadius.circular(Dimensions.radius * 2),
-              border: Border.all(
-                color: CustomColor.primaryLightColor.withOpacity(0.5),
-                width: 1,
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: 100.w),
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: Dimensions.paddingSize * 0.4,
+                vertical: Dimensions.heightSize * 0.25,
               ),
-            ),
-            child: TitleHeading5Widget(
-              text: status,
-              maxLines: 1,
-              fontWeight: FontWeight.w600,
-              color: CustomColor.primaryLightColor,
-              fontSize: Dimensions.headingTextSize6,
+              decoration: BoxDecoration(
+                color: CustomColor.primaryLightColor.withOpacity(0.15),
+                borderRadius: BorderRadius.circular(Dimensions.radius * 2),
+                border: Border.all(
+                  color: CustomColor.primaryLightColor.withOpacity(0.5),
+                  width: 1,
+                ),
+              ),
+              child: TitleHeading5Widget(
+                text: status,
+                maxLines: 1,
+                textOverflow: TextOverflow.ellipsis,
+                fontWeight: FontWeight.w600,
+                color: CustomColor.primaryLightColor,
+                fontSize: Dimensions.headingTextSize6,
+              ),
             ),
           ),
         ],

@@ -25,7 +25,7 @@ class DrawerItems extends StatelessWidget {
           : CustomColor.primaryLightColor.withValues(alpha: .60),
       child: Container(
         margin: EdgeInsets.symmetric(vertical: Dimensions.paddingSize * .25),
-        height: Dimensions.heightSize * 2.5,
+        constraints: BoxConstraints(minHeight: Dimensions.heightSize * 2.5),
         child: Row(
           children: [
             Expanded(
@@ -42,6 +42,8 @@ class DrawerItems extends StatelessWidget {
                     ? const Text('')
                     : Text(
                         Get.find<LanguageController>().getTranslation(text),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.josefinSans(
                           fontWeight: FontWeight.w500,
                           fontSize: 16.sp,

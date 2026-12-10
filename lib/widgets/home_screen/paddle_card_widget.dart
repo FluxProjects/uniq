@@ -94,29 +94,28 @@ class PaddleCardWidget extends StatelessWidget {
 
   Widget _buildTags() {
     final tags = speciality.split(',').take(3).toList();
-    return Row(
+    return Wrap(
+      spacing: Dimensions.widthSize,
+      runSpacing: Dimensions.heightSize * 0.4,
       children: tags.map((tag) {
-        return Flexible(
-          child: Container(
-            margin: EdgeInsets.only(right: Dimensions.widthSize),
-            padding: EdgeInsets.symmetric(
-              horizontal: Dimensions.paddingSize * 0.6,
-              vertical: Dimensions.paddingSize * 0.2,
+        return Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: Dimensions.paddingSize * 0.6,
+            vertical: Dimensions.paddingSize * 0.2,
+          ),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(Dimensions.radius * 2),
+            border: Border.all(
+              color: CustomColor.primaryLightColor.withOpacity(0.6),
+              width: 1,
             ),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.radius * 2),
-              border: Border.all(
-                color: CustomColor.primaryLightColor.withOpacity(0.6),
-                width: 1,
-              ),
-            ),
-            child: TitleHeading5Widget(
-              text: tag.trim(),
-              color: CustomColor.primaryLightColor,
-              fontSize: Dimensions.headingTextSize6,
-              maxLines: 1,
-              textOverflow: TextOverflow.ellipsis,
-            ),
+          ),
+          child: TitleHeading5Widget(
+            text: tag.trim(),
+            color: CustomColor.primaryLightColor,
+            fontSize: Dimensions.headingTextSize6,
+            maxLines: 1,
+            textOverflow: TextOverflow.ellipsis,
           ),
         );
       }).toList(),

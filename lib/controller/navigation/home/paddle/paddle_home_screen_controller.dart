@@ -106,15 +106,15 @@ class PaddleHomeScreenController extends GetxController {
     update();
   }
 
-final List<Item> serviceList = [];
+  final List<Item> serviceList = [];
 
-  final List<IconData> icons = [
-FontAwesomeIcons.circle,
-FontAwesomeIcons.circle,
+  final List<FaIconData> icons = [
+    FontAwesomeIcons.circle,
+    FontAwesomeIcons.circle,
     FontAwesomeIcons.volleyball,
     FontAwesomeIcons.basketball,
     FontAwesomeIcons.football,
-FontAwesomeIcons.circle,
+    FontAwesomeIcons.circle,
     FontAwesomeIcons.heartPulse,
     FontAwesomeIcons.spa,
   ];
@@ -562,7 +562,7 @@ FontAwesomeIcons.circle,
           update();
         });
 
-Get.toNamed(Routes.paddleListScreen);
+    Get.toNamed(Routes.paddleListScreen);
   }
 
   void clearFilter() {
@@ -572,4 +572,3 @@ Get.toNamed(Routes.paddleListScreen);
     areaController.clear();
   }
 }
-

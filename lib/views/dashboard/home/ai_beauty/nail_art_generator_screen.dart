@@ -21,6 +21,8 @@ class NailArtGeneratorScreen extends GetView<NailArtGeneratorController> {
           text: controller.viewingHistory.value ? 'Design History' : 'Nail Art Generator',
           fontWeight: FontWeight.bold,
           color: CustomColor.primaryLightColor,
+          maxLines: 1,
+          textOverflow: TextOverflow.ellipsis,
         ),
         backgroundColor: CustomColor.transparentColor,
         elevation: 0,

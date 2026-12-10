@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:uniq/backend/local_storage/local_storage.dart';
 import 'package:uniq/backend/utils/custom_loading_api.dart';
 import 'package:uniq/controller/navigation/bottom_navbar_controller.dart';
@@ -52,8 +54,12 @@ class PaddleHomeScreenMobile extends StatelessWidget {
   }
 
   CustomDashboardHomeAppBar _homeAppBar(BuildContext context) {
+    final double appBarHeight = math.max(
+      MediaQuery.of(context).size.height * .25,
+      195.0,
+    );
     return CustomDashboardHomeAppBar(
-      appBarHeight: MediaQuery.of(context).size.height * .25,
+      appBarHeight: appBarHeight,
       backgroundImage: Assets.background.dashboardTop.path,
       child: Padding(
         padding: EdgeInsets.symmetric(
@@ -61,39 +67,44 @@ class PaddleHomeScreenMobile extends StatelessWidget {
           vertical: Dimensions.paddingSize * .70,
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: crossStart,
           children: [
             Row(
               crossAxisAlignment: crossCenter,
               mainAxisAlignment: mainSpaceBet,
               children: [
-                Row(
-                  children: [
-                    CustomBackButton(
-                      onTap: () {
-                        controller.clearFilter();
-                        bottomNavBarController.selectedIndex.value = 0;
-                        Get.back();
-                      },
-                    ),
-                    horizontalSpace(Dimensions.widthSize),
-                    InkWell(
-                      onTap: () {
-                        // Open drawer or similar if needed, or just a logo
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: NetworkImage(LocalStorage.getLogoImage()),
-                          ),
-                        ),
-                        height: MediaQuery.of(context).size.height * .07,
-                        width: MediaQuery.of(context).size.width * .2,
+                Expanded(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      CustomBackButton(
+                        onTap: () {
+                          controller.clearFilter();
+                          bottomNavBarController.selectedIndex.value = 0;
+                          Get.back();
+                        },
                       ),
-                    ),
-                  ],
+                      horizontalSpace(Dimensions.widthSize),
+                      InkWell(
+                        onTap: () {
+                          // Open drawer or similar if needed, or just a logo
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            image: DecorationImage(
+                              image: NetworkImage(LocalStorage.getLogoImage()),
+                            ),
+                          ),
+                          height: MediaQuery.of(context).size.height * .07,
+                          width: MediaQuery.of(context).size.width * .2,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     GestureDetector(
                       onTap: () {
@@ -107,22 +118,30 @@ class PaddleHomeScreenMobile extends StatelessWidget {
               ],
             ),
             verticalSpace(Dimensions.heightSize * 1.2),
-            Obx(
-              () => profileController.isLoading
-                  ? TitleHeading2Widget(
-                      text: "",
-                      color: CustomColor.primaryLightColor,
-                    )
-                  : TitleHeading2Widget(
-                      text:
-                          "${profileController.profileInfoModel.data.userInfo.firstname} ${profileController.profileInfoModel.data.userInfo.lastname}",
-                      color: CustomColor.primaryLightColor,
-                    ),
+            Flexible(
+              child: Obx(
+                () => profileController.isLoading
+                    ? TitleHeading2Widget(
+                        text: "",
+                        color: CustomColor.primaryLightColor,
+                      )
+                    : TitleHeading2Widget(
+                        text:
+                            "${profileController.profileInfoModel.data.userInfo.firstname} ${profileController.profileInfoModel.data.userInfo.lastname}",
+                        color: CustomColor.primaryLightColor,
+                        maxLines: 1,
+                        textOverflow: TextOverflow.ellipsis,
+                      ),
+              ),
             ),
-            const TitleHeading5Widget(
-              text: Strings.homeAppbarWelcomeText,
-              opacity: .50,
-              fontWeight: FontWeight.w600,
+            const Flexible(
+              child: TitleHeading5Widget(
+                text: Strings.homeAppbarWelcomeText,
+                opacity: .50,
+                fontWeight: FontWeight.w600,
+                maxLines: 2,
+                textOverflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),
@@ -183,6 +202,7 @@ class PaddleHomeScreenMobile extends StatelessWidget {
                         ),
                       ),
                       child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           FaIcon(
@@ -191,13 +211,16 @@ class PaddleHomeScreenMobile extends StatelessWidget {
                             color: CustomColor.primaryLightColor,
                           ),
                           verticalSpace(Dimensions.heightSize * 0.4),
-                          TitleHeading5Widget(
-                            text: item.title,
-                            fontWeight: FontWeight.w500,
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            fontSize: 13.sp,
-                            color: CustomColor.primaryLightColor,
+                          Flexible(
+                            child: TitleHeading5Widget(
+                              text: item.title,
+                              fontWeight: FontWeight.w500,
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              textOverflow: TextOverflow.ellipsis,
+                              fontSize: 13.sp,
+                              color: CustomColor.primaryLightColor,
+                            ),
                           ),
                         ],
                       ),

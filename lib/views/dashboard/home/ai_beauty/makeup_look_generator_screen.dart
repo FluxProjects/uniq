@@ -20,6 +20,8 @@ class MakeupLookGeneratorScreen extends GetView<MakeupLookGeneratorController> {
           text: controller.viewingHistory.value ? 'Makeup History' : 'Makeup Look Generator',
           fontWeight: FontWeight.bold,
           color: CustomColor.primaryLightColor,
+          maxLines: 1,
+          textOverflow: TextOverflow.ellipsis,
         ),
         backgroundColor: CustomColor.transparentColor,
         elevation: 0,

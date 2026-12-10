@@ -25,14 +25,17 @@ class DrawerWidget extends StatelessWidget {
             ? CustomColor.blackColor
             : CustomColor.drawerColor,
         child: Container(
-          height: MediaQuery.of(context).size.height,
           color: Get.isDarkMode
               ? CustomColor.blackColor
               : CustomColor.drawerColor,
           child: Column(
             children: [
               _profilePicture(context),
-              _drawerItemListWidget(context),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: _drawerItemListWidget(context),
+                ),
+              ),
             ],
           ),
         ),
@@ -47,7 +50,9 @@ class DrawerWidget extends StatelessWidget {
             ? CustomColor.blackColor
             : CustomColor.drawerColor,
       ),
-      height: MediaQuery.of(context).size.height * .225,
+      constraints: BoxConstraints(
+        minHeight: MediaQuery.of(context).size.height * .225,
+      ),
       child: Column(
         children: [
           Padding(

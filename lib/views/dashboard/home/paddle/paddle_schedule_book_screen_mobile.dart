@@ -33,10 +33,14 @@ class PaddleScheduleBookScreenMobile extends StatelessWidget {
             children: [
               Icon(Icons.sports_tennis, color: CustomColor.primaryLightColor),
               horizontalSpace(Dimensions.widthSize),
-              TitleHeading2Widget(
-                text: controller.selectedPaddle?.name ?? Strings.appName,
-                color: CustomColor.primaryLightColor,
-                fontWeight: FontWeight.bold,
+              Flexible(
+                child: TitleHeading2Widget(
+                  text: controller.selectedPaddle?.name ?? Strings.appName,
+                  color: CustomColor.primaryLightColor,
+                  fontWeight: FontWeight.bold,
+                  textOverflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                ),
               ),
             ],
           ),
@@ -293,26 +297,29 @@ class PaddleScheduleBookScreenMobile extends StatelessWidget {
           ),
         ),
       ),
-      child: Obx(
-        () => controller.isCheckoutLoading
-            ? const SizedBox(
-                height: 50,
-                child: Center(child: CustomLoadingAPI()),
-              )
-            : PrimaryButton(
-                height: Dimensions.buttonHeight * .8,
-                title: Strings.bookAppointment.tr,
-                fontSize: Dimensions.headingTextSize3,
-                onPressed: () {
-                  if (controller.available.value) {
-                    controller.checkoutPaddleProcess();
-                  } else {
-                    CustomSnackBar.error(Strings.timeNotAvailable.tr);
-                  }
-                },
-                borderColor: CustomColor.primaryLightColor,
-                buttonColor: CustomColor.primaryLightColor,
-              ),
+      child: SafeArea(
+        top: false,
+        child: Obx(
+          () => controller.isCheckoutLoading
+              ? const SizedBox(
+                  height: 50,
+                  child: Center(child: CustomLoadingAPI()),
+                )
+              : PrimaryButton(
+                  height: Dimensions.buttonHeight * .8,
+                  title: Strings.bookAppointment.tr,
+                  fontSize: Dimensions.headingTextSize3,
+                  onPressed: () {
+                    if (controller.available.value) {
+                      controller.checkoutPaddleProcess();
+                    } else {
+                      CustomSnackBar.error(Strings.timeNotAvailable.tr);
+                    }
+                  },
+                  borderColor: CustomColor.primaryLightColor,
+                  buttonColor: CustomColor.primaryLightColor,
+                ),
+        ),
       ),
     );
   }
@@ -417,9 +424,13 @@ class PaddleScheduleBookScreenMobile extends StatelessWidget {
                       size: 18,
                     ),
                     horizontalSpace(Dimensions.widthSize * 0.5),
-                    TitleHeading4Widget(
-                      text: "2.5 km",
-                      color: CustomColor.whiteColor.withOpacity(0.6),
+                    Flexible(
+                      child: TitleHeading4Widget(
+                        text: "2.5 km",
+                        color: CustomColor.whiteColor.withOpacity(0.6),
+                        textOverflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
                     ),
                   ],
                 ),
@@ -437,15 +448,19 @@ class PaddleScheduleBookScreenMobile extends StatelessWidget {
       children: [
         Row(
           children: [
-            TitleHeading4Widget(
-              text: Strings.message.tr,
-              textAlign: TextAlign.start,
+            Flexible(
+              child: TitleHeading4Widget(
+                text: Strings.message.tr,
+                textAlign: TextAlign.start,
+              ),
             ),
-            TitleHeading4Widget(
-              text:
-                  "(${Get.find<LanguageController>().getTranslation(Strings.optional.tr)})",
-              textAlign: TextAlign.start,
-              color: CustomColor.primaryLightColor,
+            Flexible(
+              child: TitleHeading4Widget(
+                text:
+                    "(${Get.find<LanguageController>().getTranslation(Strings.optional.tr)})",
+                textAlign: TextAlign.start,
+                color: CustomColor.primaryLightColor,
+              ),
             ),
           ],
         ),

@@ -1,7 +1,7 @@
 name: uniq
 description: uniq- app
 
-version: 1.6.0+1
+version: 1.6.0+2
 
 environment:
   sdk: ">=3.8.1 <4.4.0"
@@ -14,9 +14,9 @@ dependencies:
   cupertino_icons: 1.0.8
   get: ^4.6.1
   flutter_screenutil: 5.9.3
-  google_fonts: 6.3.0
+  google_fonts: 6.3.3
   http: 1.5.0
-  font_awesome_flutter: 10.9.0
+  font_awesome_flutter: 11.0.0
   country_code_picker: 3.3.0
   material_design_icons_flutter: 7.0.7296
   get_storage: ^2.1.1

@@ -57,10 +57,14 @@ class ParlourCardWidget extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                       horizontalSpace(Dimensions.widthSize * 2),
-                      TitleHeading4Widget(
-                        text: distance,
-                        color: CustomColor.whiteColor.withOpacity(0.6),
-                        fontSize: Dimensions.headingTextSize5,
+                      Flexible(
+                        child: TitleHeading4Widget(
+                          text: distance,
+                          color: CustomColor.whiteColor.withOpacity(0.6),
+                          fontSize: Dimensions.headingTextSize5,
+                          maxLines: 1,
+                          textOverflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                   ),
@@ -90,10 +94,11 @@ class ParlourCardWidget extends StatelessWidget {
 
   Widget _buildTags() {
     final tags = speciality.split(',').take(3).toList();
-    return Row(
+    return Wrap(
+      spacing: Dimensions.widthSize,
+      runSpacing: Dimensions.heightSize * 0.4,
       children: tags.map((tag) {
         return Container(
-          margin: EdgeInsets.only(right: Dimensions.widthSize),
           padding: EdgeInsets.symmetric(
             horizontal: Dimensions.paddingSize * 0.6,
             vertical: Dimensions.paddingSize * 0.2,
@@ -109,6 +114,8 @@ class ParlourCardWidget extends StatelessWidget {
             text: tag.trim(),
             color: CustomColor.primaryLightColor,
             fontSize: Dimensions.headingTextSize6,
+            maxLines: 1,
+            textOverflow: TextOverflow.ellipsis,
           ),
         );
       }).toList(),

@@ -19,6 +19,8 @@ class StyleRecommenderScreen extends StatelessWidget {
               : 'Style Recommender',
           fontWeight: FontWeight.bold,
           color: CustomColor.primaryLightColor,
+          maxLines: 1,
+          textOverflow: TextOverflow.ellipsis,
         ),
         backgroundColor: CustomColor.transparentColor,
         elevation: 0,
@@ -333,12 +335,14 @@ class StyleRecommenderScreen extends StatelessWidget {
                         color: CustomColor.primaryLightColor,
                       ),
                       SizedBox(width: 4.w),
-                      Text(
-                        'Perfect Match',
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          color: CustomColor.primaryLightColor,
-                          fontWeight: FontWeight.w500,
+                      Flexible(
+                        child: Text(
+                          'Perfect Match',
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            color: CustomColor.primaryLightColor,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ),
                     ],

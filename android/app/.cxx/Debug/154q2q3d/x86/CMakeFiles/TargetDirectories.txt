@@ -1,2 +1,0 @@
-/media/appdevs/New Volume/RAKIB/UniQ-app/android/app/.cxx/Debug/154q2q3d/x86/CMakeFiles/edit_cache.dir
-/media/appdevs/New Volume/RAKIB/UniQ-app/android/app/.cxx/Debug/154q2q3d/x86/CMakeFiles/rebuild_cache.dir

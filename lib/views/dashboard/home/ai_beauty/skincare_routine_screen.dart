@@ -21,6 +21,8 @@ class SkincareRoutineScreen extends StatelessWidget {
               : 'Skincare Routine',
           fontWeight: FontWeight.bold,
           color: CustomColor.primaryLightColor,
+          maxLines: 1,
+          textOverflow: TextOverflow.ellipsis,
         ),
         backgroundColor: CustomColor.transparentColor,
         elevation: 0,
@@ -373,11 +375,13 @@ class SkincareRoutineScreen extends StatelessWidget {
               size: 18.sp,
             ),
             SizedBox(width: 6.w),
-            Text(
-              title,
-              style: TextStyle(
-                color: selected ? Colors.black : CustomColor.cardLightTextColor,
-                fontSize: 13.sp,
+            Flexible(
+              child: Text(
+                title,
+                style: TextStyle(
+                  color: selected ? Colors.black : CustomColor.cardLightTextColor,
+                  fontSize: 13.sp,
+                ),
               ),
             ),
           ],

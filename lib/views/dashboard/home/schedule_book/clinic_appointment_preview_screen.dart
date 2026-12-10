@@ -38,6 +38,8 @@ class ClinicAppointmentPreviewScreen extends StatelessWidget {
           title: TitleHeading2Widget(
             text: Strings.appointmentPreview.tr,
             fontWeight: FontWeight.bold,
+            maxLines: 1,
+            textOverflow: TextOverflow.ellipsis,
           ),
           backgroundColor: CustomColor.transparentColor,
           elevation: 0,
@@ -90,12 +92,19 @@ class ClinicAppointmentPreviewScreen extends StatelessWidget {
     return Row(
       mainAxisAlignment: mainSpaceBet,
       children: [
-        TitleHeading4Widget(
-          text: "${Get.find<LanguageController>().getTranslation(text1)} :",
+        Flexible(
+          child: TitleHeading4Widget(
+            text: "${Get.find<LanguageController>().getTranslation(text1)} :",
+          ),
         ),
-        SizedBox(
-          width: Dimensions.widthSize * 11,
-          child: TitleHeading5Widget(text: text2),
+        horizontalSpace(Dimensions.widthSize),
+        Flexible(
+          child: TitleHeading5Widget(
+            text: text2,
+            textAlign: TextAlign.end,
+            maxLines: 2,
+            textOverflow: TextOverflow.ellipsis,
+          ),
         ),
       ],
     );
@@ -233,19 +242,28 @@ class ClinicAppointmentPreviewScreen extends StatelessWidget {
                   horizontalSpace(Dimensions.widthSize * 0.5),
                   Expanded(
                     child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        TitleHeading5Widget(
-                          text: gateway.gateway.name,
-                          color: CustomColor.primaryLightColor,
-                          fontWeight: FontWeight.bold,
+                        Flexible(
+                          child: TitleHeading5Widget(
+                            text: gateway.gateway.name,
+                            color: CustomColor.primaryLightColor,
+                            fontWeight: FontWeight.bold,
+                            maxLines: 1,
+                            textOverflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                        Text(
-                          gateway.name,
-                          style: TextStyle(
-                            fontSize: Dimensions.smallestTextSize,
-                            color: CustomColor.whiteColor.withValues(alpha: 0.6),
+                        Flexible(
+                          child: Text(
+                            gateway.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: Dimensions.smallestTextSize,
+                              color: CustomColor.whiteColor.withValues(alpha: 0.6),
+                            ),
                           ),
                         ),
                       ],

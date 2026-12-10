@@ -1,2 +1,0 @@
-/Users/touhid/cc-project/UniQ-app/android/app/.cxx/RelWithDebInfo/e514m3o2/x86_64/CMakeFiles/edit_cache.dir
-/Users/touhid/cc-project/UniQ-app/android/app/.cxx/RelWithDebInfo/e514m3o2/x86_64/CMakeFiles/rebuild_cache.dir

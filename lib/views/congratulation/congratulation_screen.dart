@@ -35,18 +35,24 @@ class CongratulationScreen extends StatelessWidget {
   }
 
   // body widget containing all widget elements
-  SizedBox _bodyWidget(BuildContext context) {
-    return SizedBox(
-      height: MediaQuery.of(context).size.height,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          _imageWidget(context),
-          verticalSpace(Dimensions.heightSize * 2),
-          _congratulationInfoWidget(context),
-          verticalSpace(Dimensions.heightSize * 1.33),
-          _buttonWidget(context),
-        ],
+  Widget _bodyWidget(BuildContext context) {
+    return SafeArea(
+      child: LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _imageWidget(context),
+                verticalSpace(Dimensions.heightSize * 2),
+                _congratulationInfoWidget(context),
+                verticalSpace(Dimensions.heightSize * 1.33),
+                _buttonWidget(context),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../backend/utils/custom_snackbar.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../../routes/routes.dart';
 
 class AIBeautyController extends GetxController {
@@ -31,7 +30,7 @@ class AIBeautyController extends GetxController {
       id: 'ingredients',
       title: 'Ingredient Checker',
       description: 'Check product ingredients',
-      icon: FontAwesomeIcons.flask,
+      icon: Icons.science,
       color: const Color(0xFFFFC107),
     ),
     BeautyToolModel(
@@ -59,7 +58,7 @@ class AIBeautyController extends GetxController {
       id: 'nailart',
       title: 'Nail Art Generator',
       description: 'AI nail designs',
-      icon: FontAwesomeIcons.handSparkles,
+      icon: Icons.auto_awesome,
       color: const Color(0xFF607D8B),
     ),
     BeautyToolModel(

@@ -75,6 +75,7 @@ class HomeScreenMobile extends StatelessWidget {
                         ),
                       ),
                       child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           FaIcon(
@@ -83,13 +84,16 @@ class HomeScreenMobile extends StatelessWidget {
                             color: CustomColor.primaryLightColor,
                           ),
                           verticalSpace(Dimensions.heightSize * 0.4),
-                          TitleHeading5Widget(
-                            text: item.title,
-                            fontWeight: FontWeight.w500,
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            fontSize: 13.sp,
-                            color: CustomColor.primaryLightColor,
+                          Flexible(
+                            child: TitleHeading5Widget(
+                              text: item.title,
+                              fontWeight: FontWeight.w500,
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              textOverflow: TextOverflow.ellipsis,
+                              fontSize: 13.sp,
+                              color: CustomColor.primaryLightColor,
+                            ),
                           ),
                         ],
                       ),

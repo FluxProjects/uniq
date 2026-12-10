@@ -1,7 +1,6 @@
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:flutter/widgets.dart';
 
-IconData getServiceIcon(String title) {
+FaIconData getServiceIcon(String title) {
   final t = title.toLowerCase();
 
   // ── Beauty / Parlour ──────────────────────────────────────

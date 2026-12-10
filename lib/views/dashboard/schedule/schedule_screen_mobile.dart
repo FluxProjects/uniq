@@ -189,6 +189,8 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
             child: Center(
               child: Text(
                 title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: CustomStyle.darkHeading4TextStyle.copyWith(
                   color: isActive
                       ? CustomColor.primaryLightColor
@@ -211,7 +213,9 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
         "${model.data.imagePath.baseUrl}/${model.data.imagePath.pathLocation}";
     var currency = LocalStorage.getBaseCurrency() ?? "";
     return ListView.builder(
-      padding: EdgeInsets.zero,
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.paddingOf(context).bottom + Dimensions.paddingSize,
+      ),
       physics: const AlwaysScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: data.length,
@@ -241,6 +245,7 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
           child: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: Dimensions.paddingSize * .35,
+              vertical: Dimensions.paddingSize * .2,
             ),
             child: Row(
               crossAxisAlignment: crossStart,
@@ -248,8 +253,9 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
                 Expanded(
                   flex: 2,
                   child: Container(
+                    height: MediaQuery.of(context).size.height * .11,
                     margin: EdgeInsets.symmetric(
-                      vertical: Dimensions.paddingSize * .25,
+                      vertical: Dimensions.paddingSize * .15,
                     ),
                     decoration: BoxDecoration(
                       image: DecorationImage(
@@ -267,12 +273,15 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
                 Expanded(
                   flex: 3,
                   child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: mainCenter,
                     crossAxisAlignment: crossStart,
                     children: [
                       TitleHeading3Widget(
                         text: data[data.length - index - 1].name,
                         fontWeight: FontWeight.w600,
+                        maxLines: 2,
+                        textOverflow: TextOverflow.ellipsis,
                         color: CustomColor.whiteColor,
                       ),
                       verticalSpace(Dimensions.heightSize * .3),
@@ -287,6 +296,7 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
                       SizedBox(
                         child: TitleHeading4Widget(
                           textOverflow: TextOverflow.ellipsis,
+                          maxLines: 1,
                           text: data[data.length - index - 1].date,
                           color: CustomColor.primaryLightColor,
                           fontWeight: FontWeight.normal,
@@ -311,6 +321,8 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
                         ),
                         child: Text(
                           _getStatusText(data[data.length - index - 1].status),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: _getStatusColor(
                               data[data.length - index - 1].status,
@@ -338,7 +350,9 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
         "${controller.clinicBookingModel!.data.imagePath.baseUrl}/${controller.clinicBookingModel!.data.imagePath.pathLocation}";
     var currency = LocalStorage.getBaseCurrency();
     return ListView.builder(
-      padding: EdgeInsets.zero,
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.paddingOf(context).bottom + Dimensions.paddingSize,
+      ),
       physics: const AlwaysScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: data.length,
@@ -375,6 +389,7 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
               children: [
                 SizedBox(
                   width: MediaQuery.of(context).size.width * 0.22,
+                  height: MediaQuery.of(context).size.height * .11,
                   child: Container(
                     margin: EdgeInsets.symmetric(
                       vertical: Dimensions.paddingSize * .1,
@@ -401,6 +416,8 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
                       TitleHeading3Widget(
                         text: data[data.length - index - 1].name,
                         fontWeight: FontWeight.w600,
+                        maxLines: 2,
+                        textOverflow: TextOverflow.ellipsis,
                         color: CustomColor.whiteColor,
                       ),
                       verticalSpace(Dimensions.heightSize * .2),
@@ -423,16 +440,24 @@ class _ScheduleScreenMobileState extends State<ScheduleScreenMobile> {
                       verticalSpace(Dimensions.heightSize * .2),
                       Row(
                         children: [
-                          TitleHeading5Widget(
-                            text:
-                                "${Get.find<LanguageController>().getTranslation(Strings.price.tr)}: ",
-                            color: CustomColor.whiteColor,
+                          Flexible(
+                            child: TitleHeading5Widget(
+                              text:
+                                  "${Get.find<LanguageController>().getTranslation(Strings.price.tr)}: ",
+                              color: CustomColor.whiteColor,
+                              maxLines: 1,
+                              textOverflow: TextOverflow.ellipsis,
+                            ),
                           ),
-                          TitleHeading5Widget(
-                            text:
-                                "$currency ${double.parse(data[data.length - index - 1].price).toStringAsFixed(2)}",
-                            color: CustomColor.primaryLightColor,
-                            fontWeight: FontWeight.normal,
+                          Flexible(
+                            child: TitleHeading5Widget(
+                              text:
+                                  "$currency ${double.parse(data[data.length - index - 1].price).toStringAsFixed(2)}",
+                              color: CustomColor.primaryLightColor,
+                              fontWeight: FontWeight.normal,
+                              maxLines: 1,
+                              textOverflow: TextOverflow.ellipsis,
+                            ),
                           ),
                         ],
                       ),

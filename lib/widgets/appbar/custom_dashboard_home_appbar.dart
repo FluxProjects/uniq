@@ -22,6 +22,7 @@ class CustomDashboardHomeAppBar extends StatelessWidget
       flexibleSpace: PreferredSize(
         preferredSize: Size.fromHeight(appBarHeight),
         child: Container(
+          constraints: BoxConstraints(minHeight: appBarHeight),
           height: appBarHeight,
           decoration: BoxDecoration(
             image: DecorationImage(

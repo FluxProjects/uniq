@@ -28,6 +28,8 @@ class SkinAnalyzerScreen extends StatelessWidget {
               : 'Skin Analysis',
           fontWeight: FontWeight.bold,
           color: CustomColor.primaryLightColor,
+          maxLines: 1,
+          textOverflow: TextOverflow.ellipsis,
         ),
         backgroundColor: CustomColor.transparentColor,
         elevation: 0,
@@ -267,11 +269,15 @@ class SkinAnalyzerScreen extends StatelessWidget {
             ),
           ),
           SizedBox(height: 8.h),
-          Text(
-            'Ensure good lighting and neutral expression',
-            style: TextStyle(
-              fontSize: 14.sp,
-              color: CustomColor.cardLightTextColor,
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12.w),
+            child: Text(
+              'Ensure good lighting and neutral expression',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14.sp,
+                color: CustomColor.cardLightTextColor,
+              ),
             ),
           ),
         ],
@@ -406,19 +412,24 @@ class SkinAnalyzerScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                concern.type,
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  color: CustomColor.whiteColor,
+              Flexible(
+                child: Text(
+                  concern.type,
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    color: CustomColor.whiteColor,
+                  ),
                 ),
               ),
-              Text(
-                concern.level,
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  color: CustomColor.primaryLightColor,
-                  fontWeight: FontWeight.w600,
+              SizedBox(width: 8.w),
+              Flexible(
+                child: Text(
+                  concern.level,
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    color: CustomColor.primaryLightColor,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
@@ -515,6 +526,7 @@ class SkinAnalyzerScreen extends StatelessWidget {
         ),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

@@ -17,6 +17,8 @@ class AIBeautyScreen extends StatelessWidget {
           fontWeight: FontWeight.bold,
           color: CustomColor.primaryLightColor,
           textAlign: TextAlign.center,
+          maxLines: 1,
+          textOverflow: TextOverflow.ellipsis,
         ),
         backgroundColor: CustomColor.transparentColor,
         elevation: 0,
@@ -72,6 +74,7 @@ class AIBeautyScreen extends StatelessWidget {
           ),
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
@@ -90,13 +93,16 @@ class AIBeautyScreen extends StatelessWidget {
               ),
             ),
             verticalSpace(Dimensions.heightSize * 0.4),
-            TitleHeading5Widget(
-              text: tool.title,
-              fontWeight: FontWeight.w500,
-              color: CustomColor.whiteColor,
-              textAlign: TextAlign.center,
-              fontSize: 10.sp,
-              maxLines: 2,
+            Flexible(
+              child: TitleHeading5Widget(
+                text: tool.title,
+                fontWeight: FontWeight.w500,
+                color: CustomColor.whiteColor,
+                textAlign: TextAlign.center,
+                fontSize: 10.sp,
+                maxLines: 2,
+                textOverflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),

@@ -108,7 +108,7 @@ class GymHomeScreenController extends GetxController {
 
   final List<Item> serviceList = [];
 
-  final List<IconData> icons = [
+  final List<FaIconData> icons = [
     FontAwesomeIcons.dumbbell,
     FontAwesomeIcons.personRunning,
     FontAwesomeIcons.bicycle,

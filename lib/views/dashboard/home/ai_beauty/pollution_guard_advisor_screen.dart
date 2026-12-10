@@ -19,6 +19,8 @@ class PollutionGuardAdvisorScreen extends StatelessWidget {
               : 'Pollution-Guard Advisor',
           fontWeight: FontWeight.bold,
           color: CustomColor.primaryLightColor,
+          maxLines: 1,
+          textOverflow: TextOverflow.ellipsis,
         ),
         backgroundColor: CustomColor.transparentColor,
         elevation: 0,
@@ -413,11 +415,13 @@ class PollutionGuardAdvisorScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(width: 8.w),
-              Text(
-                item.airQuality.aqiDesc,
-                style: TextStyle(
-                  color: CustomColor.cardLightTextColor,
-                  fontSize: 13.sp,
+              Expanded(
+                child: Text(
+                  item.airQuality.aqiDesc,
+                  style: TextStyle(
+                    color: CustomColor.cardLightTextColor,
+                    fontSize: 13.sp,
+                  ),
                 ),
               ),
             ],

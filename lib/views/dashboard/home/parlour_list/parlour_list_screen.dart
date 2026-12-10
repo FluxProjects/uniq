@@ -57,13 +57,17 @@ class _ParlourListScreenState extends State<ParlourListScreen> {
             children: [
               Icon(Icons.content_cut, color: CustomColor.primaryLightColor),
               horizontalSpace(Dimensions.widthSize),
-              Obx(() => TitleHeading2Widget(
-                text: controller.isFilteredByService.value
-                    ? 'Salons for ${controller.selectedServiceName}'
-                    : 'Salon Bookings',
-                color: CustomColor.primaryLightColor,
-                fontWeight: FontWeight.bold,
-              )),
+              Flexible(
+                child: Obx(() => TitleHeading2Widget(
+                  text: controller.isFilteredByService.value
+                      ? 'Salons for ${controller.selectedServiceName}'
+                      : 'Salon Bookings',
+                  color: CustomColor.primaryLightColor,
+                  fontWeight: FontWeight.bold,
+                  maxLines: 1,
+                  textOverflow: TextOverflow.ellipsis,
+                )),
+              ),
             ],
           ),
           backgroundColor: CustomColor.transparentColor,

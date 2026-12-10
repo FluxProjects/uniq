@@ -27,43 +27,47 @@ class MaintenanceDialog {
             padding: EdgeInsets.symmetric(
               horizontal: Dimensions.marginSizeHorizontal * 0.8,
             ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  margin: EdgeInsets.symmetric(
-                    vertical: Dimensions.marginSizeVertical * 0.5,
-                  ),
-                  child: maintenanceModel.data.baseUrl.isNotEmpty
-                      ? Image.network(
-                          "${maintenanceModel.data.baseUrl}/${maintenanceModel.data.imagePath}/${maintenanceModel.data.image}",
-                        )
-                      : const SizedBox.shrink(),
+            child: Center(
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      margin: EdgeInsets.symmetric(
+                        vertical: Dimensions.marginSizeVertical * 0.5,
+                      ),
+                      child: maintenanceModel.data.baseUrl.isNotEmpty
+                          ? Image.network(
+                              "${maintenanceModel.data.baseUrl}/${maintenanceModel.data.imagePath}/${maintenanceModel.data.image}",
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                    TitleHeading3Widget(
+                      text: maintenanceModel.data.title,
+                      textAlign: TextAlign.center,
+                      color: CustomColor.blackColor,
+                    ),
+                    Container(
+                      margin: EdgeInsets.symmetric(
+                        vertical: Dimensions.marginSizeVertical * 0.5,
+                      ),
+                      child: TitleHeading4Widget(
+                        text: maintenanceModel.data.details,
+                        textAlign: TextAlign.center,
+                        color: CustomColor.blackColor,
+                      ),
+                    ),
+                    PrimaryButton(
+                      title: "Restart",
+                      onPressed: () {
+                        Restart.restartApp();
+                      },
+                      borderColor: CustomColor.primaryLightColor,
+                      buttonColor: CustomColor.primaryLightColor,
+                    ),
+                  ],
                 ),
-                TitleHeading3Widget(
-                  text: maintenanceModel.data.title,
-                  textAlign: TextAlign.center,
-                  color: CustomColor.blackColor,
-                ),
-                Container(
-                  margin: EdgeInsets.symmetric(
-                    vertical: Dimensions.marginSizeVertical * 0.5,
-                  ),
-                  child: TitleHeading4Widget(
-                    text: maintenanceModel.data.details,
-                    textAlign: TextAlign.center,
-                    color: CustomColor.blackColor,
-                  ),
-                ),
-                PrimaryButton(
-                  title: "Restart",
-                  onPressed: () {
-                    Restart.restartApp();
-                  },
-                  borderColor: CustomColor.primaryLightColor,
-                  buttonColor: CustomColor.primaryLightColor,
-                ),
-              ],
+              ),
             ),
           ),
         ),

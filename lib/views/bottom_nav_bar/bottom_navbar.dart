@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '/controller/navigation/profile/profile_screen_controller.dart';
 import '/widgets/drawer/drawer_widget.dart';
 import '../../backend/local_storage/local_storage.dart';
@@ -56,8 +58,12 @@ class BottomNavBar extends StatelessWidget {
 
   //custom appbar for home screen
   CustomDashboardHomeAppBar _homeAppBar(BuildContext context) {
+    final double appBarHeight = math.max(
+      MediaQuery.of(context).size.height * .25,
+      195.0,
+    );
     return CustomDashboardHomeAppBar(
-      appBarHeight: MediaQuery.of(context).size.height * .25,
+      appBarHeight: appBarHeight,
       backgroundImage: Assets.background.dashboardTop.path,
       child: Padding(
         padding: EdgeInsets.symmetric(
@@ -65,36 +71,43 @@ class BottomNavBar extends StatelessWidget {
           vertical: Dimensions.paddingSize * .70,
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: crossStart,
           children: [
             Row(
               crossAxisAlignment: crossCenter,
               mainAxisAlignment: mainSpaceBet,
               children: [
-                Column(
-                  mainAxisAlignment: mainStart,
-                  crossAxisAlignment: crossStart,
-                  children: [
-                    InkWell(
-                      onTap: () => _scaffoldKey.currentState!.openDrawer(),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: NetworkImage(LocalStorage.getLogoImage()),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: mainStart,
+                    crossAxisAlignment: crossStart,
+                    children: [
+                      InkWell(
+                        onTap: () => _scaffoldKey.currentState!.openDrawer(),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            image: DecorationImage(
+                              image: NetworkImage(LocalStorage.getLogoImage()),
+                            ),
                           ),
+                          height: MediaQuery.of(context).size.height * .07,
+                          width: MediaQuery.of(context).size.width * .2,
                         ),
-                        height: MediaQuery.of(context).size.height * .07,
-                        width: MediaQuery.of(context).size.width * .2,
                       ),
-                    ),
-                    TitleHeading5Widget(
-                      text: Strings.slogan.tr,
-                      fontSize: Dimensions.headingTextSize6 * .75,
-                      color: CustomColor.primaryLightColor,
-                    ),
-                  ],
+                      TitleHeading5Widget(
+                        text: Strings.slogan.tr,
+                        fontSize: Dimensions.headingTextSize6 * .75,
+                        color: CustomColor.primaryLightColor,
+                        maxLines: 1,
+                        textOverflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
                 ),
                 Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     GestureDetector(
                       onTap: () {
@@ -108,23 +121,31 @@ class BottomNavBar extends StatelessWidget {
               ],
             ),
             verticalSpace(Dimensions.heightSize * 1.2),
-            Obx(
-              () => profileController.isLoading
-                  ? TitleHeading2Widget(
-                      text: "",
-                      color: CustomColor.primaryLightColor,
-                    )
-                  : TitleHeading2Widget(
-                      text:
-                          "${profileController.profileInfoModel.data.userInfo.firstname} ${profileController.profileInfoModel.data.userInfo.lastname}",
-                      color: CustomColor.primaryLightColor,
-                    ),
+            Flexible(
+              child: Obx(
+                () => profileController.isLoading
+                    ? TitleHeading2Widget(
+                        text: "",
+                        color: CustomColor.primaryLightColor,
+                      )
+                    : TitleHeading2Widget(
+                        text:
+                            "${profileController.profileInfoModel.data.userInfo.firstname} ${profileController.profileInfoModel.data.userInfo.lastname}",
+                        color: CustomColor.primaryLightColor,
+                        maxLines: 1,
+                        textOverflow: TextOverflow.ellipsis,
+                      ),
+              ),
             ),
-            const TitleHeading5Widget(
-              text: Strings.homeAppbarWelcomeText,
-              opacity: .70,
-              fontWeight: FontWeight.w400,
-              color: CustomColor.whiteColor,
+            const Flexible(
+              child: TitleHeading5Widget(
+                text: Strings.homeAppbarWelcomeText,
+                opacity: .70,
+                fontWeight: FontWeight.w400,
+                color: CustomColor.whiteColor,
+                maxLines: 2,
+                textOverflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),

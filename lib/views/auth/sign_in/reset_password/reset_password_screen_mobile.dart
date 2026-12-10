@@ -48,7 +48,9 @@ class ResetPasswordScreenMobile extends StatelessWidget {
         bottom: Dimensions.paddingSize,
       ),
       alignment: Alignment.center,
-      height: MediaQuery.of(context).size.height * 0.15,
+      constraints: BoxConstraints(
+        minHeight: MediaQuery.of(context).size.height * 0.15,
+      ),
       child: Column(
         mainAxisAlignment: mainCenter,
         children: [

@@ -118,8 +118,7 @@ class _EditProfileScreenMobileState extends State<EditProfileScreenMobile> {
           onTap: () {
             _openImageSourceOptions(context, imageController);
           },
-          child: Padding(
-            padding: EdgeInsets.all(Dimensions.paddingSize * 2.15),
+          child: Center(
             child: CircleAvatar(
               backgroundColor: Get.isDarkMode
                   ? CustomColor.blackColor.withValues(alpha: .3)
@@ -383,33 +382,35 @@ class _EditProfileScreenMobileState extends State<EditProfileScreenMobile> {
         ),
         child: Row(
           children: [
-            Obx(
-              () =>
-                  basicSettingController.isLoading ||
-                      basicSettingController.isCountryLoading
-                  ? Container()
-                  : CountryCodePicker(
-                      initialSelection: controller.countryController.text,
-                      showFlag: false,
-                      showOnlyCountryWhenClosed: true,
-                      backgroundColor: CustomColor.primaryLightColor,
-                      showCountryOnly: true,
-                      padding: EdgeInsets.zero,
-                      countryList: basicSettingController.jsonList,
-                      onChanged: (val) {
-                        controller.countryController.text = val.name!;
-                      },
-                      dialogBackgroundColor: CustomColor.primaryLightColor,
-                      showFlagDialog: false,
-                      showDropDownButton: false,
-                      textStyle: TextStyle(
-                        color: Get.isDarkMode
-                            ? CustomColor.primaryDarkTextColor.withValues(
-                                alpha: .20,
-                              )
-                            : CustomColor.primaryLightColor,
+            Expanded(
+              child: Obx(
+                () =>
+                    basicSettingController.isLoading ||
+                        basicSettingController.isCountryLoading
+                    ? Container()
+                    : CountryCodePicker(
+                        initialSelection: controller.countryController.text,
+                        showFlag: false,
+                        showOnlyCountryWhenClosed: true,
+                        backgroundColor: CustomColor.primaryLightColor,
+                        showCountryOnly: true,
+                        padding: EdgeInsets.zero,
+                        countryList: basicSettingController.jsonList,
+                        onChanged: (val) {
+                          controller.countryController.text = val.name!;
+                        },
+                        dialogBackgroundColor: CustomColor.primaryLightColor,
+                        showFlagDialog: false,
+                        showDropDownButton: false,
+                        textStyle: TextStyle(
+                          color: Get.isDarkMode
+                              ? CustomColor.primaryDarkTextColor.withValues(
+                                  alpha: .20,
+                                )
+                              : CustomColor.primaryLightColor,
+                        ),
                       ),
-                    ),
+              ),
             ),
           ],
         ),
